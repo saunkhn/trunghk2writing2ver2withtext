@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发展汉语 · 中级写作 (II) - Ứng Dụng Học Tập Toàn Diện</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/pinyin-pro"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Noto Sans SC', 'sans-serif'],
+            chinese: ['Noto Sans SC', 'sans-serif'],
+            serifCn: ['Noto Serif SC', 'serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            seal: '#B91C1C',
+            sealDark: '#991B1B',
+            jade: '#0F766E',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FAF9F6; color: #1E293B; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .highlight-vocab {
+      background-color: #FEF3C7;
+      border-bottom: 2px solid #D97706;
+      padding: 0 3px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .highlight-vocab:hover { background-color: #FDE68A; }
+    ruby rt { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.62em; color: #0F766E; font-weight: 500; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-red-100 selection:text-red-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl text-stone-600 hover:bg-stone-100" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-seal text-white flex flex-col items-center justify-center font-serifCn font-bold text-xs leading-none shadow-xs border-2 border-red-800 select-none shrink-0">
+          <span>发展</span><span class="mt-0.5">汉语</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg text-stone-900 leading-tight flex items-center gap-2">
+            <span>中级写作 (II)</span>
+            <span class="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-seal border border-red-200">HSK 4+ · Bài 16–28</span>
+          </h1>
+          <p class="text-xs text-stone-500 hidden sm:block">Phát Triển Hán Ngữ · Viết Trung Cấp II (Đọc hiểu · Pinyin · Dịch · Bài tập · HSK 4+)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-3 bg-stone-100 px-3.5 py-1.5 rounded-xl text-xs font-medium text-stone-700">
+          <span>HSK 4+: <strong id="headerVocabCount" class="text-stone-900">0</strong>/<span id="headerTotalVocab">0</span></span>
+          <span class="text-stone-300">|</span>
+          <span>Hoàn thành: <strong id="headerLessonCount" class="text-stone-900">0</strong>/13</span>
+        </div>
+        <button id="exportCsvBtn" class="hidden sm:flex px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition items-center gap-1.5" title="Xuất từ vựng HSK 4+ ra CSV">
+          <span>📥</span><span>Xuất CSV</span>
+        </button>
+        <button id="globalQuizBtn" class="px-3.5 py-2 rounded-xl bg-seal hover:bg-sealDark text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+          <span>🎯</span><span>Kiểm tra tổng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-stone-900/40 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- Sidebar -->
+    <aside id="lessonSidebar" class="fixed lg:sticky top-0 lg:top-16 left-0 z-40 h-screen lg:h-[calc(100vh-4rem)] w-80 bg-white border-r border-stone-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-4 border-b border-stone-100">
+        <div class="flex items-center justify-between mb-2.5 lg:hidden">
+          <span class="font-bold text-stone-800">Danh sách bài học (16–28)</span>
+          <button id="closeSidebarBtn" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+        </div>
+        <div class="relative">
+          <input id="lessonSearchInput" type="text" placeholder="Tìm bài, từ HSK 4+, cấu trúc..." class="w-full pl-9 pr-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-seal transition" />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+      <div id="lessonListContainer" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-2xs mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="lessonBadge" class="px-2.5 py-1 rounded-lg bg-red-50 text-seal font-bold text-xs border border-red-200">第 16 课</span>
+              <span id="lessonModeBadge" class="px-2.5 py-1 rounded-lg bg-teal-50 text-jade font-semibold text-xs border border-teal-200">细读精析 · Đọc kỹ & Phân tích</span>
+              <span id="lessonFocusBadge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-medium text-xs border border-amber-200">介绍一个熟悉的人</span>
+            </div>
+            <h2 id="lessonTitleCn" class="text-xl sm:text-2xl font-bold font-chinese text-stone-900"></h2>
+            <p id="lessonTitleVi" class="text-xs sm:text-sm text-stone-500 mt-1 font-medium"></p>
+          </div>
+          <button id="toggleCompleteBtn" class="self-start px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition flex items-center gap-2 shrink-0"></button>
+        </div>
+
+        <!-- 5 Navigation Tabs -->
+        <div class="mt-6 pt-4 border-t border-stone-100 flex overflow-x-auto gap-2 no-scrollbar" role="tablist">
+          <button data-tab="reading" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>📖</span><span>Bài đọc</span>
+          </button>
+          <button data-tab="text_ex" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>📝</span><span>Text · Pinyin · Dịch & Bài tập</span>
+          </button>
+          <button data-tab="vocab" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>🔤</span><span>Từ vựng HSK 4+ (<span id="tabVocabCount">0</span>)</span>
+          </button>
+          <button data-tab="grammar" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>🧩</span><span>Cấu trúc câu (<span id="tabGrammarCount">0</span>)</span>
+          </button>
+          <button data-tab="quiz" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>🎯</span><span>Flashcard & Kiểm tra từ</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="tabContentArea"></div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-stone-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 border border-stone-700">
+      <span id="toastIcon">✨</span><span id="toastMsg">Thông báo</span>
+    </div>
+  </div>
+
+  <!-- Quick Dictionary Modal -->
+  <div id="wordPopover" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/40 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="popLevel" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-100 text-seal">HSK 5</span>
+          <h3 id="popWord" class="text-3xl font-bold font-chinese text-stone-900 mt-1.5"></h3>
+          <p id="popPinyin" class="text-base text-jade font-semibold mt-0.5"></p>
+        </div>
+        <button id="popSpeakBtn" class="p-3 rounded-xl bg-red-50 text-seal hover:bg-red-100 transition" title="Nghe phát âm">🔊</button>
+      </div>
+      <div class="mt-4 space-y-2 text-sm">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-100">
+            <span class="text-stone-400 text-xs block">Từ loại:</span>
+            <p id="popPos" class="font-semibold text-stone-800 mt-0.5"></p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-100">
+            <span class="text-stone-400 text-xs block">Âm Hán Việt:</span>
+            <p id="popHv" class="font-semibold text-amber-800 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+          <span class="text-stone-400 text-xs block">Nghĩa tiếng Việt:</span>
+          <p id="popVi" class="font-semibold text-stone-900 text-base mt-0.5"></p>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button id="closeWordPopover" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU ĐẦY ĐỦ BÀI 16 – BÀI 28 (发展汉语 · 中级写作 II)
+    // =========================================================================
+    const LESSONS_DATA = [
+      {
+        id: 16,
+        mode: "细读精析 · Đọc kỹ & Phân tích",
+        titleCn: "我的“三分钟热度”朋友",
+        titleVi: "Người bạn “cả thèm chóng chán” của tôi",
+        focus: "介绍一个熟悉的人 (Giới thiệu một người quen thuộc)",
+        outline: "“我”和张雨的关系 → 张雨的外貌 → 张雨的“三分钟热度”（爱好广泛但都不长久） → “我”对张雨“三分钟热度”的看法 → “三分钟热度”带给张雨的好处 → 张雨的近况",
+        paragraphs: [
+          {
+            cn: "我有个朋友叫张雨，我们两家是邻居。从幼儿园到大学，我和张雨一直在一起学习。大学毕业后，我们分开了，在不同的城市工作。虽然也常常联系，但毕竟不能经常见面了。",
+            vi: "Tôi có một người bạn tên là Trương Vũ, hai gia đình chúng tôi là hàng xóm. Từ mẫu giáo đến đại học, tôi và Trương Vũ luôn học cùng nhau. Sau khi tốt nghiệp đại học, chúng tôi chia tay nhau, làm việc ở những thành phố khác nhau. Tuy cũng thường xuyên liên lạc, nhưng xét cho cùng cũng không thể thường xuyên gặp mặt nữa."
+          },
+          {
+            cn: "大学毕业时的张雨是一个漂亮、时髦的姑娘。高高的个子，黑黑的长发，大大的眼睛，是我们学校有名的美女。",
+            vi: "Trương Vũ lúc tốt nghiệp đại học là một cô gái xinh đẹp, thời thượng. Dáng người cao ráo, mái tóc dài đen nhánh, đôi mắt to tròn, là mỹ nữ có tiếng của trường chúng tôi."
+          },
+          {
+            cn: "其实，张雨是一个只有“三分钟热度”的人。她爱好广泛，学过音乐、体育、绘画、舞蹈等，但都水平不高。记得上中学时她学二胡，高高兴兴地拉了一阵子，突然有一天把二胡挂到了墙上，从那以后就再也没有拿下来过。看书也一样，一本书她看不了多少页，就不想再翻了。后来她下决心学习流行音乐，可学了没多少时间，就说不想学了，结果所有的歌儿她都只能唱几句。",
+            vi: "Thực ra, Trương Vũ là một người chỉ có “ba phút nhiệt huyết” (cả thèm chóng chán). Cô ấy sở thích rộng rãi, từng học âm nhạc, thể thao, hội họa, khiêu vũ..., nhưng trình độ đều không cao. Nhớ hồi cấp hai cô ấy học đàn nhị, vui vẻ kéo được một dạo, bỗng một hôm treo cây đàn nhị lên tường, từ sau hôm đó không bao giờ lấy xuống nữa. Đọc sách cũng vậy, một cuốn sách cô ấy đọc chẳng được bao nhiêu trang đã không muốn lật tiếp. Sau này cô ấy hạ quyết tâm học nhạc nhẹ, nhưng học chẳng được bao lâu lại bảo không muốn học nữa, kết quả là bài hát nào cô ấy cũng chỉ hát được vài câu."
+          },
+          {
+            cn: "很多人都觉得“三分钟热度”是张雨的缺点，我却不这么看。三分钟可以做什么呢？人生其实不需要什么大的成功，只要高兴就好。张雨的内心其实很简单：做任何事情，只要开心就好。",
+            vi: "Rất nhiều người đều cảm thấy “ba phút nhiệt huyết” là khuyết điểm của Trương Vũ, tôi lại không nghĩ như vậy. Ba phút có thể làm được gì chứ? Đời người thực ra không cần thành công gì to tát, chỉ cần vui vẻ là được. Nội tâm của Trương Vũ thực ra rất đơn giản: làm bất cứ việc gì, chỉ cần vui là được."
+          },
+          {
+            cn: "张雨的“三分钟热度”让她见识广泛：别人没有看过的书，她翻过；别人没有经历过的事，她经历过。学校图书馆的书，她大部分都看过；学校的各种活动，她大概都参加过；社会上的好多工作，她大概都做过。张雨大学四年没有谈过恋爱，但却有很多男生是她的好朋友，关键的时候总能得到很多人的帮助。说实话，我内心真的很羡慕她“三分钟热度”的个性。",
+            vi: "Tính cách “ba phút nhiệt huyết” của Trương Vũ giúp cô ấy hiểu biết rộng rãi: sách người khác chưa từng xem, cô ấy đã lật qua; việc người khác chưa từng trải qua, cô ấy đã trải nghiệm. Sách ở thư viện trường, phần lớn cô ấy đều đã xem; các hoạt động của trường, cô ấy đại khái đều từng tham gia; rất nhiều công việc ngoài xã hội, cô ấy đại khái đều từng làm qua. Bốn năm đại học Trương Vũ chưa từng yêu đương, nhưng lại có rất nhiều bạn nam là bạn tốt, lúc then chốt luôn nhận được sự giúp đỡ của mọi người. Nói thật lòng, trong thâm tâm tôi thực sự rất ngưỡng mộ cá tính “ba phút nhiệt huyết” của cô ấy."
+          },
+          {
+            cn: "最近，张雨给我写 email，说她正在玩儿拼图，还把她玩儿拼图的照片发给我看。我相信，不久我们见面时，她一定会告诉我：拼图没意思，已经不玩儿了。",
+            vi: "Gần đây, Trương Vũ viết email cho tôi, nói rằng cô ấy đang chơi xếp hình, còn gửi ảnh cô ấy chơi xếp hình cho tôi xem. Tôi tin rằng, chẳng bao lâu nữa khi chúng tôi gặp mặt, cô ấy nhất định sẽ bảo tôi: xếp hình chán lắm, không chơi nữa rồi."
+          }
+        ],
+        vocab: [
+          { word: "毕竟", pinyin: "bìjìng", pos: "adv.", hv: "tất cánh", vi: "rốt cuộc, xét cho cùng", level: "HSK 4" },
+          { word: "时髦", pinyin: "shímáo", pos: "adj.", hv: "thời mao", vi: "thời thượng, mốt", level: "HSK 5" },
+          { word: "广泛", pinyin: "guǎngfàn", pos: "adj.", hv: "quảng phiếm", vi: "rộng rãi, phổ biến", level: "HSK 5" },
+          { word: "二胡", pinyin: "èrhú", pos: "n.", hv: "nhị hồ", vi: "đàn nhị", level: "Ngoài cấp" },
+          { word: "一阵子", pinyin: "yízhènzi", pos: "n.", hv: "nhất trận tử", vi: "một chốc, một dạo", level: "HSK 5" },
+          { word: "下决心", pinyin: "xià juéxīn", pos: "vo.", hv: "hạ quyết tâm", vi: "hạ quyết tâm", level: "HSK 4" },
+          { word: "流行", pinyin: "liúxíng", pos: "adj./v.", hv: "lưu hành", vi: "thịnh hành, phổ biến", level: "HSK 4" },
+          { word: "内心", pinyin: "nèixīn", pos: "n.", hv: "nội tâm", vi: "nội tâm, lòng", level: "HSK 5" },
+          { word: "见识", pinyin: "jiànshi", pos: "n./v.", hv: "kiến thức", vi: "hiểu biết, từng trải", level: "HSK 5" },
+          { word: "关键", pinyin: "guānjiàn", pos: "n./adj.", hv: "quan kiện", vi: "mấu chốt, then chốt", level: "HSK 4" },
+          { word: "羡慕", pinyin: "xiànmù", pos: "v.", hv: "tiện mộ", vi: "ngưỡng mộ, ghen tị", level: "HSK 4" },
+          { word: "个性", pinyin: "gèxìng", pos: "n.", hv: "cá tính", vi: "cá tính, tính cách", level: "HSK 5" },
+          { word: "拼图", pinyin: "pīntú", pos: "n./v.", hv: "bính đồ", vi: "trò chơi xếp hình", level: "Ngoài cấp" }
+        ],
+        structures: [
+          { pattern: "从……到……", desc: "Biểu thị phạm vi thời gian hoặc không gian từ điểm đầu đến điểm cuối.", exZh: "从幼儿园到大学，我和张雨一直在一起学习。", exVi: "Từ mẫu giáo đến đại học, tôi và Trương Vũ luôn học cùng nhau." },
+          { pattern: "毕竟", desc: "Phó từ nhấn mạnh nguyên nhân hoặc thực tế không thể chối cãi (rốt cuộc, xét cho cùng).", exZh: "虽然也常常联系，但毕竟不能经常见面了。", exVi: "Tuy cũng thường xuyên liên lạc, nhưng xét cho cùng cũng không thể thường xuyên gặp mặt nữa." },
+          { pattern: "再也没（有）……过", desc: "Biểu thị một hành động từ mốc thời gian nào đó về sau không bao giờ xảy ra nữa.", exZh: "从那以后就再也没有拿下来过。", exVi: "Từ sau hôm đó không bao giờ lấy xuống nữa." },
+          { pattern: "却", desc: "Phó từ biểu thị sự chuyển ngoặt, trái ngược với dự đoán thông thường.", exZh: "很多人都觉得“三分钟热度”是张雨的缺点，我却不这么看。", exVi: "Rất nhiều người đều cảm thấy “ba phút nhiệt huyết” là khuyết điểm của Trương Vũ, tôi lại không nghĩ như vậy." },
+          { pattern: "说实话，……", desc: "Cụm từ chen vào đầu câu để bày tỏ suy nghĩ thật lòng của người nói.", exZh: "说实话，我内心真的很羡慕她“三分钟热度”的个性。", exVi: "Nói thật lòng, trong thâm tâm tôi thực sự rất ngưỡng mộ cá tính “ba phút nhiệt huyết” của cô ấy." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. “我”和张雨是什么关系？",
+            options: ["A. 大学同学，后来成了同事", "B. 邻居，从幼儿园到大学一直一起学习", "C. 中学老师和学生", "D. 亲戚，住在一个城市"],
+            answer: 1,
+            explanation: "Đoạn 1 nêu rõ: “我们两家是邻居。从幼儿园到大学，我和张雨一直在一起学习。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 下面哪一项不是张雨“三分钟热度”的表现？",
+            options: ["A. 学二胡拉了一阵子就挂在墙上不拉了", "B. 一本书看不了多少页就不想翻了", "C. 学流行音乐没多久就不学了", "D. 大学四年谈过好几次恋爱"],
+            answer: 3,
+            explanation: "Đoạn 5 viết: “张雨大学四年没有谈过恋爱” (Bốn năm đại học Trương Vũ chưa từng yêu đương)."
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：作者认为“三分钟热度”是张雨最大的缺点，经常批评她。",
+            answer: false,
+            explanation: "Sai (×). Tác giả nói: “很多人都觉得‘三分钟热度’是张雨的缺点，我却不这么看... 说实话，我内心真的很羡慕她‘三分钟热度’的个性。”"
+          },
+          {
+            type: "tf",
+            question: "4. 判断正误：“三分钟热度”让张雨见识广泛，并在关键时刻总能得到很多朋友的帮助。",
+            answer: true,
+            explanation: "Đúng (√). Đoạn 5 khẳng định: “张雨的‘三分钟热度’让她见识广泛... 关键的时候总能得到很多人的帮助。”"
+          },
+          {
+            type: "written",
+            question: "5. 写作实践改写：用“虽然……，但……”改写“很多人都觉得‘三分钟热度’是张雨的缺点，我却不这么看。”",
+            answerCn: "虽然很多人都觉得“三分钟热度”是张雨的缺点，但我却不这么看。",
+            answerVi: "Tuy rất nhiều người đều cảm thấy “ba phút nhiệt huyết” là khuyết điểm của Trương Vũ, nhưng tôi lại không nghĩ như vậy."
+          }
+        ]
+      },
+      {
+        id: 17,
+        mode: "通读赏析 · Đọc thông & Phân tích",
+        titleCn: "香港之旅",
+        titleVi: "Chuyến du lịch Hồng Kông",
+        focus: "介绍一个熟悉的地方 (Giới thiệu một địa điểm quen thuộc)",
+        outline: "“我”对香港的印象 → 香港的公共交通 → 香港的休闲生活（喝茶、甜品） → 香港的夜景和垃圾桶 → 在香港开车靠左行驶",
+        paragraphs: [
+          {
+            cn: "我喜欢旅游，去过很多地方，可给我印象最深的是香港。尽管每个地方都有属于自己的特色和文化，但我跟朋友们每次谈起旅游的事情，都觉得香港最有特色，在香港过得最舒服。为什么呢？因为香港的生活跟中国内地的生活很不一样。",
+            vi: "Tôi thích du lịch, từng đi qua nhiều nơi, nhưng nơi để lại cho tôi ấn tượng sâu sắc nhất là Hồng Kông. Mặc dù mỗi nơi đều có nét đặc sắc và văn hóa riêng, nhưng mỗi lần tôi và bạn bè nhắc tới chuyện du lịch đều cảm thấy Hồng Kông đặc sắc nhất, sống ở Hồng Kông thoải mái nhất. Vì sao ư? Bởi vì cuộc sống ở Hồng Kông rất khác với cuộc sống ở Trung Quốc đại lục."
+          },
+          {
+            cn: "香港的公共交通非常发达。人们可以在任何地方选择巴士、地铁和的士，到哪儿都不用担心。虽然城市拥挤，但几乎从来不堵车，所以花在路上的时间很短。",
+            vi: "Giao thông công cộng của Hồng Kông vô cùng phát triển. Mọi người có thể chọn xe buýt, tàu điện ngầm và taxi ở bất cứ đâu, đi đâu cũng không cần lo lắng. Tuy thành phố đông đúc nhưng hầu như chưa bao giờ tắc đường, vì vậy thời gian tốn trên đường rất ngắn."
+          },
+          {
+            cn: "虽然是繁忙的大都市，但香港也有很多休闲的好地方。比如喝茶，可以说是香港的特色。在香港，喝茶的意思就是一边喝茶，一边吃点心。茶非常好喝，点心也有好多种类，可以随便选择。我们去香港的时候，有一个对香港非常熟悉的朋友带着我们逛街。她陪我们去喝茶，还去吃牛奶布丁。在香港，有各种各样的甜品，牛奶布丁是最有名的甜品之一。很可惜，当时我的牙不舒服，吃不了很多。饮料也有许多种类，特别是果汁，在一家饮料店，我们看到了二十多种果汁。",
+            vi: "Tuy là đô thị lớn bận rộn, nhưng Hồng Kông cũng có rất nhiều nơi thư giãn lý tưởng. Ví dụ như uống trà, có thể nói là nét đặc sắc của Hồng Kông. Ở Hồng Kông, uống trà có nghĩa là vừa uống trà vừa ăn điểm tâm. Trà rất ngon, điểm tâm cũng có rất nhiều loại, có thể tùy ý lựa chọn. Khi chúng tôi đi Hồng Kông, có một người bạn rất rành Hồng Kông dẫn chúng tôi đi dạo phố. Cô ấy đi cùng chúng tôi uống trà, còn đi ăn bánh pudding sữa. Ở Hồng Kông có đủ loại món tráng miệng, pudding sữa là một trong những món nổi tiếng nhất. Rất tiếc lúc đó răng tôi không khỏe nên không ăn được nhiều. Đồ uống cũng có nhiều loại, đặc biệt là nước ép trái cây, ở một tiệm đồ uống chúng tôi đã thấy hơn hai mươi loại nước ép."
+          },
+          {
+            cn: "香港还有两个特色，也给我留下了深刻的印象。一个是夜景，另一个是垃圾桶。早就听说“香港的夜景价值连城”，看最美丽的香港夜景，一定要到山顶上去。从那里向下看，可以看到最美的夜景——街上的灯全亮着，简直就是星星的海洋。香港的垃圾桶不是很常见，但每个垃圾桶上面都有这样一些字：桶外扔垃圾违法，最高可罚款两万五千港元以及入狱6个月。或许正是因为如此，香港非常干净，没有人在街上吐痰、乱扔垃圾。",
+            vi: "Hồng Kông còn có hai nét đặc sắc để lại cho tôi ấn tượng sâu sắc. Một là cảnh đêm, hai là thùng rác. Từ lâu đã nghe nói “cảnh đêm Hồng Kông giá trị liên thành”, muốn ngắm cảnh đêm Hồng Kông đẹp nhất nhất định phải lên đỉnh núi. Từ đó nhìn xuống có thể thấy cảnh đêm đẹp nhất — đèn trên phố sáng rực cả lên, quả thực là đại dương của những vì sao. Thùng rác ở Hồng Kông không phổ biến lắm, nhưng trên mỗi thùng rác đều có dòng chữ: Vứt rác ngoài thùng là phạm pháp, mức phạt cao nhất có thể lên tới 25.000 đô la Hồng Kông và ngồi tù 6 tháng. Có lẽ chính vì vậy mà Hồng Kông vô cùng sạch sẽ, không ai khạc nhổ hay vứt rác bừa bãi trên đường."
+          },
+          {
+            cn: "最后想说的是，香港的车靠左行驶，如果想在香港开车，可得好好儿习惯一下。",
+            vi: "Điều cuối cùng muốn nói là xe cộ ở Hồng Kông chạy bên trái, nếu muốn lái xe ở Hồng Kông thì phải tập làm quen cho kỹ."
+          }
+        ],
+        vocab: [
+          { word: "印象", pinyin: "yìnxiàng", pos: "n.", hv: "ấn tượng", vi: "ấn tượng", level: "HSK 4" },
+          { word: "尽管", pinyin: "jǐnguǎn", pos: "conj.", hv: "tận quản", vi: "mặc dù, dẫu cho", level: "HSK 4" },
+          { word: "特色", pinyin: "tèsè", pos: "n.", hv: "đặc sắc", vi: "nét đặc sắc, đặc trưng", level: "HSK 5" },
+          { word: "内地", pinyin: "nèidì", pos: "n.", hv: "nội địa", vi: "nội địa (Trung Quốc đại lục)", level: "HSK 5" },
+          { word: "发达", pinyin: "fādá", pos: "adj.", hv: "phát đạt", vi: "phát triển", level: "HSK 5" },
+          { word: "拥挤", pinyin: "yōngjǐ", pos: "adj.", hv: "ủng tễ", vi: "đông đúc, chật chội", level: "HSK 5" },
+          { word: "繁忙", pinyin: "fánmáng", pos: "adj.", hv: "phồn mang", vi: "bận rộn, tấp nập", level: "HSK 5" },
+          { word: "休闲", pinyin: "xiūxián", pos: "v./adj.", hv: "hưu nhàn", vi: "nghỉ ngơi, thư giãn", level: "HSK 5" },
+          { word: "点心", pinyin: "diǎnxin", pos: "n.", hv: "điểm tâm", vi: "điểm tâm, bánh ngọt", level: "HSK 5" },
+          { word: "随便", pinyin: "suíbiàn", pos: "adj.", hv: "tùy tiện", vi: "tùy ý, thoải mái", level: "HSK 4" },
+          { word: "布丁", pinyin: "bùdīng", pos: "n.", hv: "bố đinh", vi: "bánh pudding", level: "Ngoài cấp" },
+          { word: "深刻", pinyin: "shēnkè", pos: "adj.", hv: "thâm khắc", vi: "sâu sắc", level: "HSK 4" },
+          { word: "价值连城", pinyin: "jiàzhí lián chéng", pos: "idm.", hv: "giá trị liên thành", vi: "giá trị liên thành, vô cùng quý giá", level: "HSK 6" },
+          { word: "简直", pinyin: "jiǎnzhí", pos: "adv.", hv: "giản trực", vi: "quả thực, hầu như", level: "HSK 5" },
+          { word: "违法", pinyin: "wéifǎ", pos: "vo.", hv: "vi pháp", vi: "vi phạm pháp luật", level: "HSK 5" },
+          { word: "罚款", pinyin: "fákuǎn", pos: "vo./n.", hv: "phạt khoản", vi: "phạt tiền, tiền phạt", level: "HSK 5" },
+          { word: "入狱", pinyin: "rùyù", pos: "v.", hv: "nhập ngục", vi: "vào tù, ngồi tù", level: "Ngoài cấp" },
+          { word: "吐痰", pinyin: "tù tán", pos: "vo.", hv: "thổ đàm", vi: "khạc nhổ", level: "Ngoài cấp" },
+          { word: "行驶", pinyin: "xíngshǐ", pos: "v.", hv: "hành sử", vi: "chạy, lưu thông (xe cộ)", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "尽管……，但……", desc: "Biểu thị quan hệ nhượng bộ - chuyển ngoặt (mặc dù..., nhưng...).", exZh: "尽管每个地方都有属于自己的特色和文化，但我觉得香港最有特色。", exVi: "Mặc dù mỗi nơi đều có nét đặc sắc và văn hóa riêng, nhưng tôi cảm thấy Hồng Kông đặc sắc nhất." },
+          { pattern: "v. + pron. (nghi vấn) (+ n.) + 都", desc: "Biểu thị phạm vi toàn bộ, không ngoại lệ.", exZh: "人们可以在任何地方选择巴士、地铁和的士，到哪儿都不用担心。", exVi: "Mọi người có thể chọn xe buýt, tàu điện ngầm và taxi ở bất cứ đâu, đi đâu cũng không cần lo lắng." },
+          { pattern: "可以说是", desc: "Đưa ra đánh giá mang tính khái quát (có thể nói là).", exZh: "比如喝茶，可以说是香港的特色。", exVi: "Ví dụ như uống trà, có thể nói là nét đặc sắc của Hồng Kông." },
+          { pattern: "最……之一", desc: "Biểu thị một trong những đối tượng đạt mức độ cao nhất.", exZh: "牛奶布丁是最有名的甜品之一。", exVi: "Bánh pudding sữa là một trong những món tráng miệng nổi tiếng nhất." },
+          { pattern: "一个……，另一个……", desc: "Liệt kê hai sự vật hoặc khía cạnh song song.", exZh: "香港还有两个特色，也给我留下了深刻的印象。一个是夜景，另一个是垃圾桶。", exVi: "Hồng Kông còn có hai nét đặc sắc để lại cho tôi ấn tượng sâu sắc. Một là cảnh đêm, hai là thùng rác." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 在香港，“喝茶”的意思是什么？",
+            options: ["A. 只喝各种各样的中国茶", "B. 一边喝茶，一边吃点心", "C. 喝完茶以后去逛街", "D. 喝茶的时候喝二十多种果汁"],
+            answer: 1,
+            explanation: "Đoạn 3 nêu: “在香港，喝茶的意思就是一边喝茶，一边吃点心。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 在香港桶外扔垃圾，最高会受到什么处罚？",
+            options: ["A. 罚款两万五千港元以及入狱6个月", "B. 罚款五千港元", "C. 打扫街道一个月", "D. 入狱一年"],
+            answer: 0,
+            explanation: "Đoạn 4 viết: “桶外扔垃圾违法，最高可罚款两万五千港元以及入狱6个月。”"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：香港城市虽然拥挤，但几乎从来不堵车。",
+            answer: true,
+            explanation: "Đúng (√). Đoạn 2: “虽然城市拥挤，但几乎从来不堵车，所以花在路上的时间很短。”"
+          },
+          {
+            type: "written",
+            question: "4. 写作实践改写：用“尽管……，但……”改写“我喜欢旅游，去过很多地方，可给我印象最深的是香港。”",
+            answerCn: "尽管我喜欢旅游，去过很多地方，但给我印象最深的是香港。",
+            answerVi: "Mặc dù tôi thích du lịch, từng đi nhiều nơi, nhưng nơi để lại cho tôi ấn tượng sâu sắc nhất là Hồng Kông."
+          }
+        ]
+      },
+      {
+        id: 18,
+        mode: "说明顺序 · Thuyết minh trình tự",
+        titleCn: "如何刷牙",
+        titleVi: "Cách đánh răng đúng",
+        focus: "按照顺序说明一件事 (Thuyết minh một sự việc theo trình tự)",
+        outline: "很少有人知道正确的刷牙方法 → 刷牙的时间 → 刷牙的水温 → 刷牙的方法（竖刷法） → 牙刷的选择 → 牙齿的重要性",
+        paragraphs: [
+          {
+            cn: "虽然我们每天都刷牙，但却很少有人知道正确的刷牙方法。今天，我们就谈谈正确的刷牙方法。",
+            vi: "Tuy ngày nào chúng ta cũng đánh răng, nhưng lại rất ít người biết phương pháp đánh răng đúng cách. Hôm nay, chúng ta sẽ bàn về cách đánh răng đúng."
+          },
+          {
+            cn: "首先，每次刷牙的时间不应该少于3分钟。国内外研究表明，科学刷牙的最合适的次数和时间是“三、三、三”。即每天刷3次，每次都在饭后3分钟后刷，每次刷3分钟。这是因为饭后3分钟，正是口腔中的细菌开始活动的时刻。一般情况下，我们为了节约时间，特别是早上上班之前，常常三下两下就刷完了，恐怕连1分钟都不到。为了牙齿健康，大家应该坚持“三、三、三”刷牙法。",
+            vi: "Đầu tiên, thời gian mỗi lần đánh răng không nên ít hơn 3 phút. Nghiên cứu trong và ngoài nước chỉ ra rằng số lần và thời gian đánh răng khoa học phù hợp nhất là “ba, ba, ba”. Tức là mỗi ngày đánh răng 3 lần, mỗi lần đều đánh sau bữa ăn 3 phút, và mỗi lần đánh 3 phút. Đó là vì sau khi ăn 3 phút chính là thời điểm vi khuẩn trong khoang miệng bắt đầu hoạt động. Thông thường, để tiết kiệm thời gian, đặc biệt là trước khi đi làm buổi sáng, chúng ta thường chải qua loa vài cái là xong, e rằng chưa tới 1 phút. Vì sức khỏe răng miệng, mọi người nên kiên trì phương pháp đánh răng “ba, ba, ba”."
+          },
+          {
+            cn: "其次，刷牙不能使用过冷或过热的水。研究表明，牙齿最舒服的温度在30℃~36℃之间。刷牙不注意水温，长时间让牙齿受到忽冷忽热的刺激，不仅容易引起牙龈出血，而且会直接影响牙齿的寿命。为了牙齿健康，我们应该使用30℃~36℃之间的温水，把牙齿在舒服的温度下刷干净。",
+            vi: "Thứ hai, đánh răng không được dùng nước quá lạnh hoặc quá nóng. Nghiên cứu chỉ ra rằng nhiệt độ dễ chịu nhất của răng nằm trong khoảng 30℃~36℃. Đánh răng không chú ý nhiệt độ nước, để răng chịu kích thích lúc nóng lúc lạnh trong thời gian dài không những dễ gây chảy máu nướu mà còn ảnh hưởng trực tiếp đến tuổi thọ của răng. Vì sức khỏe răng miệng, chúng ta nên dùng nước ấm từ 30℃~36℃ để chải sạch răng ở nhiệt độ dễ chịu."
+          },
+          {
+            cn: "第三，刷牙不应只采用横刷法。刷牙的方法是否合适，比刷牙次数更重要。横向刷牙比较快，而且符合多数人的习惯，但横向刷牙对牙齿和牙龈的损害都比较大。正确的方法应该是上下刷，也就是使用竖刷法。长期坚持竖刷法，可以有效防止牙龈出血。当然，在竖刷的同时，也可以偶尔使用横刷法，只是时间不要太长。",
+            vi: "Thứ ba, đánh răng không nên chỉ áp dụng cách chải ngang. Phương pháp đánh răng có phù hợp hay không còn quan trọng hơn số lần đánh răng. Chải răng theo chiều ngang tương đối nhanh, lại phù hợp với thói quen của đa số mọi người, nhưng chải ngang gây tổn hại khá lớn cho răng và nướu. Phương pháp đúng nên là chải lên xuống, tức là dùng phương pháp chải dọc. Kiên trì chải dọc lâu dài có thể phòng ngừa chảy máu nướu hiệu quả. Đương nhiên, trong lúc chải dọc cũng có thể thỉnh thoảng dùng cách chải ngang, chỉ là thời gian đừng quá dài."
+          },
+          {
+            cn: "最后，不要使用质量不好的牙刷。即使你的刷牙方法正确无误，但使用质量不好的牙刷，只能给牙齿带来损害，所以一定要选用质量好的牙刷。出去旅游时，最好带自己的牙刷，不要用宾馆、饭店准备的牙刷。",
+            vi: "Cuối cùng, đừng dùng bàn chải đánh răng kém chất lượng. Cho dù phương pháp đánh răng của bạn chính xác không sai sót, nhưng dùng bàn chải chất lượng kém thì chỉ mang lại tổn hại cho răng, vì vậy nhất định phải chọn bàn chải chất lượng tốt. Khi đi du lịch tốt nhất nên mang theo bàn chải của mình, đừng dùng bàn chải do khách sạn, nhà hàng chuẩn bị."
+          },
+          {
+            cn: "牙齿不但是吃饭的工具，而且还能向别人展现我们的美丽。爱护牙齿，就是爱护健康、爱护美丽。",
+            vi: "Răng không những là công cụ để ăn cơm mà còn có thể phô diễn vẻ đẹp của chúng ta với người khác. Bảo vệ răng chính là bảo vệ sức khỏe, bảo vệ sắc đẹp."
+          }
+        ],
+        vocab: [
+          { word: "首先", pinyin: "shǒuxiān", pos: "adv./conj.", hv: "thủ tiên", vi: "đầu tiên, trước hết", level: "HSK 4" },
+          { word: "合适", pinyin: "héshì", pos: "adj.", hv: "hợp thích", vi: "thích hợp, phù hợp", level: "HSK 4" },
+          { word: "口腔", pinyin: "kǒuqiāng", pos: "n.", hv: "khẩu xoang", vi: "khoang miệng", level: "HSK 6" },
+          { word: "细菌", pinyin: "xìjūn", pos: "n.", hv: "tế khuẩn", vi: "vi khuẩn", level: "HSK 5" },
+          { word: "节约", pinyin: "jiéyuē", pos: "v.", hv: "tiết ước", vi: "tiết kiệm", level: "HSK 4" },
+          { word: "恐怕", pinyin: "kǒngpà", pos: "adv.", hv: "khủng phạ", vi: "e rằng, có lẽ", level: "HSK 4" },
+          { word: "坚持", pinyin: "jiānchí", pos: "v.", hv: "kiên trì", vi: "kiên trì", level: "HSK 4" },
+          { word: "刺激", pinyin: "cìjī", pos: "v./n.", hv: "thích kích", vi: "kích thích", level: "HSK 5" },
+          { word: "牙龈", pinyin: "yáyín", pos: "n.", hv: "nha ngân", vi: "lợi, nướu răng", level: "Ngoài cấp" },
+          { word: "寿命", pinyin: "shòumìng", pos: "n.", hv: "thọ mệnh", vi: "tuổi thọ", level: "HSK 5" },
+          { word: "采用", pinyin: "cǎiyòng", pos: "v.", hv: "thái dụng", vi: "áp dụng, sử dụng", level: "HSK 5" },
+          { word: "符合", pinyin: "fúhé", pos: "v.", hv: "phù hợp", vi: "phù hợp với", level: "HSK 4" },
+          { word: "损害", pinyin: "sǔnhài", pos: "v./n.", hv: "tổn hại", vi: "tổn hại, làm hại", level: "HSK 5" },
+          { word: "有效", pinyin: "yǒuxiào", pos: "adj.", hv: "hữu hiệu", vi: "có hiệu quả", level: "HSK 5" },
+          { word: "防止", pinyin: "fángzhǐ", pos: "v.", hv: "phòng chỉ", vi: "phòng ngừa, ngăn chặn", level: "HSK 5" },
+          { word: "偶尔", pinyin: "ǒu'ěr", pos: "adv.", hv: "ngẫu nhĩ", vi: "thỉnh thoảng", level: "HSK 4" },
+          { word: "无误", pinyin: "wúwù", pos: "adj.", hv: "vô ngộ", vi: "không sai sót", level: "Ngoài cấp" },
+          { word: "展现", pinyin: "zhǎnxiàn", pos: "v.", hv: "triển hiện", vi: "thể hiện, phô diễn", level: "HSK 6" }
+        ],
+        structures: [
+          { pattern: "……于", desc: "Giới từ biểu thị sự so sánh (hơn, kém, bằng).", exZh: "首先，每次刷牙的时间不应该少于3分钟。", exVi: "Đầu tiên, thời gian đánh răng mỗi lần không nên ít hơn 3 phút." },
+          { pattern: "一般情况下", desc: "Biểu thị tình huống phổ biến, thông thường.", exZh: "一般情况下，我们为了节约时间，常常三下两下就刷完了。", exVi: "Thông thường, để tiết kiệm thời gian, chúng ta hay chải qua loa vài cái là xong." },
+          { pattern: "研究表明", desc: "Cấu trúc dẫn chứng khách quan trong văn thuyết minh.", exZh: "研究表明，牙齿最舒服的温度在30℃~36℃之间。", exVi: "Nghiên cứu chỉ ra rằng nhiệt độ dễ chịu nhất cho răng là từ 30℃ đến 36℃." },
+          { pattern: "不仅……，而且……", desc: "Biểu thị quan hệ tăng tiến (không những..., mà còn...).", exZh: "不仅容易引起牙龈出血，而且会直接影响牙齿的寿命。", exVi: "Không những dễ gây chảy máu chân răng mà còn ảnh hưởng trực tiếp đến tuổi thọ của răng." },
+          { pattern: "是否", desc: "Phó từ biểu thị sự lựa chọn chính phản (có... hay không).", exZh: "刷牙的方法是否合适，比刷牙次数更重要。", exVi: "Phương pháp đánh răng có phù hợp hay không quan trọng hơn số lần đánh răng." },
+          { pattern: "对 + n. (NP)/pron. (PP) + 的 + v.", desc: "Cụm danh từ hóa biểu thị tác động của hành vi đối với đối tượng.", exZh: "横向刷牙对牙齿和牙龈的损害都比较大。", exVi: "Đánh răng theo chiều ngang gây tổn hại khá lớn cho răng và nướu." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 科学刷牙的“三、三、三”指的是什么？",
+            options: ["A. 每天刷3次，饭后3分钟刷，每次刷3分钟", "B. 每天刷3次，每3小时刷1次，用3种牙膏", "C. 30度水温，刷3分钟，用3把牙刷", "D. 饭前3分钟刷，刷3下，每次3分钟"],
+            answer: 0,
+            explanation: "Đoạn 2: “即每天刷3次，每次都在饭后3分钟后刷，每次刷3分钟。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 牙齿最舒服的水温是多少？",
+            options: ["A. 10℃~20℃之间", "B. 30℃~36℃之间", "C. 40℃~50℃之间", "D. 越热越好"],
+            answer: 1,
+            explanation: "Đoạn 3: “研究表明，牙齿最舒服的温度在30℃~36℃之间。”"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：长期坚持横刷法，可以有效防止牙龈出血。",
+            answer: false,
+            explanation: "Sai (×). Đoạn 4 nêu rõ: “长期坚持竖刷法，可以有效防止牙龈出血” (Chải dọc mới phòng ngừa chảy máu nướu, còn chải ngang gây tổn hại)."
+          },
+          {
+            type: "written",
+            question: "4. 写作实践改写：用“研究表明”和“对……的……”改写刷牙不注意水温的后果。",
+            answerCn: "研究表明，刷牙不注意水温，长时间让牙齿受到忽冷忽热的刺激，对牙龈和牙齿的损害都非常大。",
+            answerVi: "Nghiên cứu chỉ ra rằng đánh răng không chú ý nhiệt độ nước, để răng chịu kích thích nóng lạnh đột ngột lâu ngày sẽ gây tổn hại rất lớn cho nướu và răng."
+          }
+        ]
+      },
+      {
+        id: 19,
+        mode: "叙事记人 · Kể chuyện trải nghiệm",
+        titleCn: "第一次打工",
+        titleVi: "Lần đầu đi làm thêm",
+        focus: "介绍一次经历 (Kể về một trải nghiệm)",
+        outline: "“我”计划去打工 → 找到咖啡馆前台的工作 → 误把油漆工当成坏人而按暗铃报警 → 这次打工是一次难忘的经历",
+        paragraphs: [
+          {
+            cn: "读完高中，我顺利考上了理想的大学。离开学还有两个月，我想去打工。我不想读大学了还跟父母要零花钱。我在网上发了很多自己的简历，每天拿着手机等消息，或在网上看有没有人给我回复。",
+            vi: "Học xong cấp ba, tôi thuận lợi thi đỗ vào trường đại học lý tưởng. Còn hai tháng nữa mới khai giảng, tôi muốn đi làm thêm. Tôi không muốn học đại học rồi mà vẫn xin tiền tiêu vặt của bố mẹ. Tôi gửi rất nhiều sơ yếu lý lịch của mình lên mạng, ngày nào cũng cầm điện thoại chờ tin nhắn, hoặc xem trên mạng có ai hồi âm cho mình không."
+          },
+          {
+            cn: "第四天，我终于等到了一个机会，一家咖啡馆需要一名前台服务员。我去面试，经理问了我几个问题后，工作就开始了。",
+            vi: "Ngày thứ tư, cuối cùng tôi cũng đợi được một cơ hội, một quán cà phê cần một nhân viên phục vụ quầy lễ tân. Tôi đi phỏng vấn, sau khi quản lý hỏi tôi vài câu thì công việc bắt đầu luôn."
+          },
+          {
+            cn: "一天中午，咖啡馆里没有几个人，我在前台也没什么事。这时进来一个又高又大的男人，满脸胡子，脸上、衣服上有很多红色的东西，看起来非常像血。他一屁股坐在靠近门口的椅子上，大声说：“来杯咖啡！”我看着这个人，心里很害怕。不光我害怕，其他的顾客好像也很害怕，他们的咖啡还没喝完，就都悄悄地离开了。这时，我的第一个反应是必须马上报警。但如果打电话的话，肯定会被这个人发现。我只有按报警的暗铃了。为了避免发生意外的情况，咖啡馆在前台的桌子底下安了一个报警暗铃，经理再三跟我说只有遇到非常紧急的情况时，才可以使用那个暗铃。我把手伸进桌子底下，按了暗铃。",
+            vi: "Một buổi trưa, trong quán cà phê không có mấy người, tôi ở quầy lễ tân cũng chẳng có việc gì. Lúc này bước vào một người đàn ông vừa cao vừa to, râu ria đầy mặt, trên mặt và quần áo có rất nhiều thứ màu đỏ, trông cực kỳ giống máu. Ông ta ngồi phịch xuống chiếc ghế gần cửa, nói lớn: “Cho một ly cà phê!” Tôi nhìn người này, trong lòng rất sợ hãi. Không chỉ tôi sợ, các vị khách khác hình như cũng rất sợ, cà phê của họ còn chưa uống xong đã lặng lẽ rời đi hết. Lúc này, phản ứng đầu tiên của tôi là phải lập tức báo cảnh sát. Nhưng nếu gọi điện thoại thì chắc chắn sẽ bị người này phát hiện. Tôi đành phải bấm chuông báo động ngầm thôi. Để tránh xảy ra tình huống bất ngờ, quán cà phê lắp một chiếc chuông ngầm dưới gầm bàn lễ tân, quản lý đã dặn đi dặn lại tôi rằng chỉ khi gặp tình huống vô cùng khẩn cấp mới được sử dụng chiếc chuông ngầm đó. Tôi thò tay xuống dưới gầm bàn, bấm chuông ngầm."
+          },
+          {
+            cn: "真快！不到五分钟，好几个警察突然出现在咖啡馆门口。他们冲进来，问我发生了什么事。我用手指了指门口那个全身是“血”的男人。警察走过去，和那个人说了一些话，然后又回来问我：“怎么了？他对你做过什么吗？”我说：“为什么他全身都是血？”警察睁大眼睛看着我：“你说什么？那不是血，他是个油漆工！以后遇到这种情况一定要看清楚再报警，明白了吗？”",
+            vi: "Nhanh thật! Chưa đầy năm phút, mấy cảnh sát đột nhiên xuất hiện ở cửa quán cà phê. Họ xông vào, hỏi tôi đã xảy ra chuyện gì. Tôi lấy tay chỉ về phía người đàn ông đầy “máu” ở cửa. Cảnh sát bước tới, nói chuyện với người đó một lúc, sau đó quay lại hỏi tôi: “Sao vậy? Anh ta đã làm gì cháu chưa?” Tôi nói: “Sao trên người anh ta toàn là máu thế ạ?” Cảnh sát trợn tròn mắt nhìn tôi: “Cháu nói gì cơ? Đó không phải máu, anh ấy là thợ sơn! Sau này gặp tình huống thế này nhất định phải nhìn cho rõ rồi mới báo cảnh sát, hiểu chưa?”"
+          },
+          {
+            cn: "这就是我第一次打工的故事，不光我自己忘不了，听过我这个故事的人也都忘不了。",
+            vi: "Đây chính là câu chuyện lần đầu đi làm thêm của tôi, không chỉ bản thân tôi không thể quên, mà những người từng nghe câu chuyện này của tôi cũng đều không thể quên."
+          }
+        ],
+        vocab: [
+          { word: "顺利", pinyin: "shùnlì", pos: "adj.", hv: "thuận lợi", vi: "thuận lợi", level: "HSK 4" },
+          { word: "理想", pinyin: "lǐxiǎng", pos: "adj./n.", hv: "lý tưởng", vi: "lý tưởng", level: "HSK 4" },
+          { word: "零花钱", pinyin: "línghuāqián", pos: "n.", hv: "linh hoa tiền", vi: "tiền tiêu vặt", level: "HSK 5" },
+          { word: "简历", pinyin: "jiǎnlì", pos: "n.", hv: "giản lịch", vi: "sơ yếu lý lịch, CV", level: "HSK 5" },
+          { word: "回复", pinyin: "huífù", pos: "v./n.", hv: "hồi phục", vi: "hồi âm, trả lời", level: "HSK 5" },
+          { word: "面试", pinyin: "miànshì", pos: "v./n.", hv: "diện thí", vi: "phỏng vấn", level: "HSK 5" },
+          { word: "前台", pinyin: "qiántái", pos: "n.", hv: "tiền đài", vi: "quầy lễ tân", level: "Ngoài cấp" },
+          { word: "一屁股", pinyin: "yípìgu", pos: "adv.", hv: "nhất thí cổ", vi: "phịch một cái (ngồi xuống)", level: "Ngoài cấp" },
+          { word: "顾客", pinyin: "gùkè", pos: "n.", hv: "cố khách", vi: "khách hàng", level: "HSK 4" },
+          { word: "反应", pinyin: "fǎnyìng", pos: "n./v.", hv: "phản ứng", vi: "phản ứng", level: "HSK 5" },
+          { word: "避免", pinyin: "bìmiǎn", pos: "v.", hv: "tị miễn", vi: "tránh, phòng tránh", level: "HSK 5" },
+          { word: "意外", pinyin: "yìwài", pos: "adj./n.", hv: "ý ngoại", vi: "bất ngờ, sự cố", level: "HSK 5" },
+          { word: "再三", pinyin: "zàisān", pos: "adv.", hv: "tái tam", vi: "năm lần bảy lượt, nhiều lần", level: "HSK 5" },
+          { word: "紧急", pinyin: "jǐnjí", pos: "adj.", hv: "khẩn cấp", vi: "khẩn cấp", level: "HSK 5" },
+          { word: "油漆工", pinyin: "yóuqīgōng", pos: "n.", hv: "du tất công", vi: "thợ sơn", level: "Ngoài cấp" }
+        ],
+        structures: [
+          { pattern: "就", desc: "Biểu thị hành động xảy ra nhanh chóng, thuận lợi ngay sau hành động trước.", exZh: "我去面试，经理问了我几个问题后，工作就开始了。", exVi: "Tôi đi phỏng vấn, sau khi quản lý hỏi tôi vài câu thì công việc bắt đầu luôn." },
+          { pattern: "没（有）+ pron. (nghi vấn) (+ m.) + n./NP", desc: "Biểu thị số lượng rất ít (không có mấy...).", exZh: "一天中午，咖啡馆里没有几个人，我在前台也没什么事。", exVi: "Một buổi trưa, trong quán cà phê không có mấy người, tôi ở quầy lễ tân cũng chẳng có việc gì." },
+          { pattern: "不光……，也……", desc: "Biểu thị quan hệ tăng tiến (không chỉ..., mà còn...).", exZh: "不光我害怕，其他的顾客好像也很害怕。", exVi: "Không chỉ tôi sợ hãi, các vị khách khác hình như cũng rất sợ." },
+          { pattern: "再三", desc: "Phó từ biểu thị lặp đi lặp lại nhiều lần (dặn đi dặn lại).", exZh: "经理再三跟我说只有遇到非常紧急的情况时，才可以使用那个暗铃。", exVi: "Quản lý dặn đi dặn lại tôi rằng chỉ khi gặp tình huống vô cùng khẩn cấp mới được dùng chuông ngầm đó." },
+          { pattern: "只有……，才……", desc: "Biểu thị điều kiện duy nhất (chỉ có..., mới...).", exZh: "只有遇到非常紧急的情况时，才可以使用那个暗铃。", exVi: "Chỉ khi gặp tình huống vô cùng khẩn cấp mới có thể sử dụng chuông ngầm đó." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. “我”为什么在开学前想去打工？",
+            options: ["A. 因为家里没有钱交学费", "B. 不想读大学了还跟父母要零花钱", "C. 想学怎么做咖啡", "D. 父母要求“我”去打工"],
+            answer: 1,
+            explanation: "Đoạn 1: “我想去打工。我不想读大学了还跟父母要零花钱。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 那个满身红色东西的男人实际上是谁？",
+            options: ["A. 受伤的顾客", "B. 坏人", "C. 油漆工", "D. 演员"],
+            answer: 2,
+            explanation: "Đoạn 4 cảnh sát giải thích: “那不是血，他是个油漆工！”"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：经理再三告诉“我”，随时都可以按桌子底下的报警暗铃。",
+            answer: false,
+            explanation: "Sai (×). Quản lý dặn kỹ: “只有遇到非常紧急的情况时，才可以使用那个暗铃。”"
+          },
+          {
+            type: "written",
+            question: "4. 写作实践改写：用“就”改写“真快！不到五分钟，好几个警察突然出现在咖啡馆门口。”",
+            answerCn: "真快！不到五分钟，好几个警察就突然出现在咖啡馆门口了。",
+            answerVi: "Nhanh thật! Chưa đầy năm phút, mấy cảnh sát đã đột nhiên xuất hiện ở cửa quán cà phê rồi."
+          }
+        ]
+      },
+      {
+        id: 20,
+        mode: "实用应用文 · Văn bản ứng dụng",
+        titleCn: "网络合租广告",
+        titleVi: "Quảng cáo tìm người ở ghép trên mạng",
+        focus: "写一则广告 (Viết một mẩu quảng cáo)",
+        outline: "杰克有一个大房子，想找人合租。他首先分两个方面介绍了房子的具体情况：(1) 房子周围的环境，(2) 房子的内部结构、装修及房租；然后介绍了自己的生活习惯、爱好及对合租者的希望；最后告诉大家自己的姓名和联系方式。",
+        paragraphs: [
+          {
+            cn: "我租了一个房子，但是房子太大了，一共150平方米。本来是和朋友一起住，可是他中间回国了。我觉得一个人住实在太浪费了，想找一个人合租。下面，我具体介绍一下我房子的情况。",
+            vi: "Tôi có thuê một căn nhà, nhưng nhà quá rộng, tổng cộng 150 mét vuông. Vốn dĩ là ở cùng bạn, nhưng giữa chừng cậu ấy về nước rồi. Tôi cảm thấy ở một mình thực sự quá lãng phí, muốn tìm một người ở ghép. Sau đây, tôi xin giới thiệu cụ thể tình hình căn nhà của tôi."
+          },
+          {
+            cn: "我的房子周围环境很不错，购物和交通都很方便，出门走路不到3分钟就是地铁站和汽车站。虽然在城市的中心区，但房子的前后都是公园和花园，比较安静。附近住的人大部分都是上班的年轻白领，也有刚毕业的大学生、研究生和来中国学习汉语的留学生。他们在这里求职、工作、学习、旅游。大家年龄差不多，有共同语言，互帮互助，关系比较融洽。我相信，在北京这座大城市，很难找到周围环境这么好的房子。",
+            vi: "Môi trường xung quanh nhà tôi rất tốt, mua sắm và giao thông đều rất thuận tiện, ra khỏi cửa đi bộ chưa tới 3 phút là tới ga tàu điện ngầm và trạm xe buýt. Tuy ở khu trung tâm thành phố, nhưng trước sau nhà đều là công viên và vườn hoa nên khá yên tĩnh. Người sống gần đây phần lớn là nhân viên văn phòng trẻ đi làm, cũng có sinh viên đại học mới tốt nghiệp, nghiên cứu sinh và lưu học sinh đến Trung Quốc học tiếng Hán. Họ ở đây tìm việc, làm việc, học tập, du lịch. Mọi người tuổi tác xấp xỉ nhau, có tiếng nói chung, giúp đỡ lẫn nhau, quan hệ khá hòa thuận. Tôi tin rằng ở thành phố lớn như Bắc Kinh, rất khó tìm được căn nhà có môi trường xung quanh tốt như vậy."
+          },
+          {
+            cn: "我的房子包括两间卧室、两个卫生间，还有客厅、餐厅和厨房。房子装修得很好，房间里有空调、洗衣机、冰箱、电视、电话和必要的家具，住着很舒服，这也是我不想搬家的主要原因。就是房租有点儿贵，一个月7000元。不过两个人住的话，一人3500元，就不算很贵了。",
+            vi: "Nhà tôi bao gồm hai phòng ngủ, hai nhà vệ sinh, còn có phòng khách, phòng ăn và nhà bếp. Nhà được trang trí sửa sang rất đẹp, trong phòng có điều hòa, máy giặt, tủ lạnh, tivi, điện thoại và đồ nội thất cần thiết, ở rất thoải mái, đây cũng là lý do chính khiến tôi không muốn chuyển nhà. Chỉ có điều tiền thuê nhà hơi đắt một chút, một tháng 7000 tệ. Nhưng nếu hai người ở thì mỗi người 3500 tệ, không tính là đắt lắm."
+          },
+          {
+            cn: "另外，我从不抽烟，也不喜欢别人抽烟，但是喜欢喝点儿啤酒。所以如果有人想和我合租，最好也不抽烟。我非常喜欢弹吉他，也非常喜欢运动。如果是学生（大学生、研究生、留学生）更好，男生女生都可以，我们可以一起学习、讨论问题、锻炼，还可以一起唱歌。",
+            vi: "Ngoài ra, tôi không bao giờ hút thuốc, cũng không thích người khác hút thuốc, nhưng thích uống một chút bia. Vì vậy nếu có ai muốn ở ghép với tôi, tốt nhất cũng không hút thuốc. Tôi rất thích chơi đàn guitar, cũng rất thích thể thao. Nếu là sinh viên (sinh viên đại học, nghiên cứu sinh, lưu học sinh) thì càng tốt, nam hay nữ đều được, chúng ta có thể cùng học tập, thảo luận vấn đề, rèn luyện sức khỏe, còn có thể cùng nhau hát hò."
+          },
+          {
+            cn: "说了半天，还没告诉你我的名字呢。我叫杰克，来自美国，今年23岁。如果有人想和我合租，请和我联系，可以打电话，也可以发邮件。我的电话是010-13801380，我的电子邮箱是jieke@yahoo.com。如果觉得我介绍得不具体，也可以先来看看房子再作决定。",
+            vi: "Nói nãy giờ mà vẫn chưa cho bạn biết tên của tôi. Tôi tên là Jack, đến từ Mỹ, năm nay 23 tuổi. Nếu có ai muốn ở ghép với tôi, xin hãy liên hệ với tôi, có thể gọi điện thoại, cũng có thể gửi email. Số điện thoại của tôi là 010-13801380, hòm thư điện tử của tôi là jieke@yahoo.com. Nếu cảm thấy tôi giới thiệu chưa cụ thể, cũng có thể đến xem nhà trước rồi hãy quyết định."
+          }
+        ],
+        vocab: [
+          { word: "本来", pinyin: "běnlái", pos: "adv.", hv: "bản lai", vi: "vốn dĩ, ban đầu", level: "HSK 4" },
+          { word: "实在", pinyin: "shízài", pos: "adv./adj.", hv: "thực tại", vi: "thực sự, chân thật", level: "HSK 4" },
+          { word: "浪费", pinyin: "làngfèi", pos: "v./adj.", hv: "lãng phí", vi: "lãng phí", level: "HSK 4" },
+          { word: "具体", pinyin: "jùtǐ", pos: "adj.", hv: "cụ thể", vi: "cụ thể", level: "HSK 4" },
+          { word: "购物", pinyin: "gòuwù", pos: "vo.", hv: "cấu vật", vi: "mua sắm", level: "HSK 4" },
+          { word: "白领", pinyin: "báilǐng", pos: "n.", hv: "bạch lĩnh", vi: "nhân viên văn phòng", level: "HSK 6" },
+          { word: "研究生", pinyin: "yánjiūshēng", pos: "n.", hv: "nghiên cứu sinh", vi: "nghiên cứu sinh, học viên cao học", level: "HSK 4" },
+          { word: "求职", pinyin: "qiúzhí", pos: "vo.", hv: "cầu chức", vi: "tìm việc", level: "HSK 6" },
+          { word: "互帮互助", pinyin: "hù bāng hù zhù", pos: "idm.", hv: "hỗ bang hỗ trợ", vi: "giúp đỡ lẫn nhau", level: "Ngoài cấp" },
+          { word: "融洽", pinyin: "róngqià", pos: "adj.", hv: "dung hiệp", vi: "hòa thuận, ăn ý", level: "HSK 6" },
+          { word: "包括", pinyin: "bāokuò", pos: "v.", hv: "bao quát", vi: "bao gồm", level: "HSK 4" },
+          { word: "装修", pinyin: "zhuāngxiū", pos: "v.", hv: "trang tu", vi: "sửa sang, trang trí nội thất", level: "HSK 5" },
+          { word: "必要", pinyin: "bìyào", pos: "adj.", hv: "tất yếu", vi: "cần thiết", level: "HSK 5" },
+          { word: "家具", pinyin: "jiājù", pos: "n.", hv: "gia cụ", vi: "đồ nội thất", level: "HSK 4" },
+          { word: "房租", pinyin: "fángzū", pos: "n.", hv: "phòng tô", vi: "tiền thuê nhà", level: "HSK 5" },
+          { word: "抽烟", pinyin: "chōuyān", pos: "vo.", hv: "trừu yên", vi: "hút thuốc", level: "HSK 4" }
+        ],
+        structures: [
+          { pattern: "本来", desc: "Biểu thị tình huống ban đầu vốn dĩ là như vậy, sau đó thay đổi.", exZh: "本来是和朋友一起住，可是他中间回国了。", exVi: "Vốn dĩ là ở cùng bạn, nhưng giữa chừng cậu ấy về nước rồi." },
+          { pattern: "下面，……", desc: "Từ chuyển tiếp dẫn vào phần trình bày chi tiết tiếp theo.", exZh: "下面，我具体介绍一下我房子的情况。", exVi: "Sau đây, tôi xin giới thiệu cụ thể tình hình căn nhà của tôi." },
+          { pattern: "不过", desc: "Liên từ biểu thị sự chuyển ngoặt nhẹ, làm giảm nhẹ vế trước.", exZh: "房租有点儿贵，不过两个人住的话，就不算很贵了。", exVi: "Tiền thuê hơi đắt một chút, nhưng nếu hai người ở thì không tính là đắt lắm." },
+          { pattern: "就是……", desc: "Dùng ở cuối phần khen ngợi để nêu ra một khuyết điểm nhỏ duy nhất (chỉ có điều là...).", exZh: "我的房子住着很舒服，就是房租有点儿贵，一个月7000元。", exVi: "Nhà tôi ở rất thoải mái, chỉ có điều tiền thuê hơi đắt, một tháng 7000 tệ." },
+          { pattern: "如果……，也可以……", desc: "Đưa ra phương án lựa chọn bổ sung linh hoạt.", exZh: "如果觉得我介绍得不具体，也可以先来看看房子再作决定。", exVi: "Nếu cảm thấy tôi giới thiệu chưa cụ thể, cũng có thể đến xem nhà trước rồi quyết định." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 杰克为什么想找人合租？",
+            options: ["A. 因为他一个人付不起房租", "B. 因为房子150平方米太大，朋友回国后一个人住太浪费", "C. 因为他刚来北京没有朋友", "D. 因为房子周围太吵了"],
+            answer: 1,
+            explanation: "Đoạn 1: “房子太大了，一共150平方米。本来是和朋友一起住，可是他中间回国了。我觉得一个人住实在太浪费了，想找一个人合租。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 杰克对合租者有什么要求？",
+            options: ["A. 必须是美国留学生", "B. 只能是男生，而且会弹吉他", "C. 最好不抽烟，是学生更好，男女都可以", "D. 必须每天和他一起运动"],
+            answer: 2,
+            explanation: "Đoạn 4: “如果有人想和我合租，最好也不抽烟... 如果是学生（大学生、研究生、留学生）更好，男生女生都可以。”"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：杰克的房子一个月房租7000元，两个人合租的话每人3500元。",
+            answer: true,
+            explanation: "Đúng (√). Đoạn 3: “就是房租有点儿贵，一个月7000元。不过两个人住的话，一人3500元，就不算很贵了。”"
+          },
+          {
+            type: "written",
+            question: "4. 写作实践改写：用“因为……，所以……”改写“房子装修得很好……住着很舒服，这也是我不想搬家的主要原因。”",
+            answerCn: "因为房子装修得很好，房间里有空调、洗衣机、冰箱、电视、电话和必要的家具，住着很舒服，所以这也是我不想搬家的主要原因。",
+            answerVi: "Vì nhà được trang trí rất đẹp, trong phòng có điều hòa, máy giặt, tủ lạnh, tivi, điện thoại và đồ nội thất cần thiết, ở rất thoải mái, nên đây cũng là lý do chính khiến tôi không muốn chuyển nhà."
+          }
+        ]
+      },
+      {
+        id: 21,
+        mode: "人物传记 · Giới thiệu danh nhân",
+        titleCn: "中国古代的思想家和教育家——孔子",
+        titleVi: "Nhà tư tưởng và nhà giáo dục cổ đại Trung Quốc — Khổng Tử",
+        focus: "介绍历史名人 (Giới thiệu danh nhân lịch sử)",
+        outline: "介绍孔子的生平 → 总括评价孔子（思想家、教育家） → 孔子作为思想家的贡献（《论语》及思想观点） → 孔子作为教育家的贡献（教育方式及教育观点） → 总结孔子思想的深远意义",
+        paragraphs: [
+          {
+            cn: "孔子（Confucius）的故乡是山东省曲阜（Qūfù）市，如果他还活着的话，到今天已经2500多岁了。虽然孔子出生于2500多年前，但他却一直活在中国人的心里，因为孔子的儒家思想后来成了中华民族的主流文化。",
+            vi: "Quê hương của Khổng Tử là thành phố Khúc Phụ, tỉnh Sơn Đông, nếu như ông còn sống thì đến hôm nay đã hơn 2500 tuổi rồi. Tuy Khổng Tử sinh ra từ hơn 2500 năm trước, nhưng ông vẫn luôn sống trong lòng người Trung Quốc, bởi vì tư tưởng Nho gia của Khổng Tử sau này đã trở thành văn hóa chủ lưu của dân tộc Trung Hoa."
+          },
+          {
+            cn: "孔子不但是中国伟大的思想家，也是中国伟大的教育家。孔子及其思想对中国的影响是非常巨大的，例如，儒家的中庸思想在当今中国社会仍有非常广泛的影响。",
+            vi: "Khổng Tử không những là nhà tư tưởng vĩ đại của Trung Quốc mà còn là nhà giáo dục vĩ đại của Trung Quốc. Khổng Tử và tư tưởng của ông có ảnh hưởng vô cùng to lớn đối với Trung Quốc, ví dụ, tư tưởng Trung dung của Nho gia trong xã hội Trung Quốc ngày nay vẫn có ảnh hưởng rất rộng rãi."
+          },
+          {
+            cn: "孔子之所以被称为思想家，很大程度上是因为《论语》这本书。《论语》并不是孔子自己写的，而是他去世后他的学生们根据他的言行整理而成的，是一部记录孔子思想和言行的著作。《论语》的内容非常丰富，包括怎么做人、君子的言行、道德标准、学习思想（包括学习的态度、方法、内容、目的等）、教育思想、政治思想、社会管理，以及中医等。书中的很多名句，例如“己所不欲，勿施于人”（自己不想做的事，不要强加给别人）、“不患寡而患不均”（不担心东西少，而担心分配不公平）、“见贤思齐”（见到贤人就想要和他看齐）等，直到今天仍然具有很强的影响力。",
+            vi: "Khổng Tử sở dĩ được gọi là nhà tư tưởng, phần lớn là vì cuốn sách “Luận Ngữ”. “Luận Ngữ” không phải do chính Khổng Tử viết, mà là sau khi ông qua đời, các học trò của ông dựa theo lời nói và việc làm của ông chỉnh lý mà thành, là một bộ trước tác ghi chép tư tưởng và ngôn hành của Khổng Tử. Nội dung của “Luận Ngữ” vô cùng phong phú, bao gồm cách làm người, lời nói việc làm của người quân tử, tiêu chuẩn đạo đức, tư tưởng học tập, tư tưởng giáo dục, tư tưởng chính trị, quản lý xã hội, cũng như Đông y... Rất nhiều câu danh ngôn trong sách, ví dụ “Kỷ sở bất dục, vật thi ư nhân”, “Bất hoạn quả nhi hoạn bất quân”, “Kiến hiền tư tề”..., cho đến ngày nay vẫn có sức ảnh hưởng rất mạnh mẽ."
+          },
+          {
+            cn: "孔子之所以被称为教育家，主要是因为他的教育方式及教育观点。在中国封建社会，除了贵族，一般人没有受教育的权利。然而，孔子的教育方式很开放，任何人只要喜欢，都可以做他的学生。他在教学过程中提出了很多著名的观点，例如“有教无类”（任何人都可以接受教育）、“因材施教”（对不同的学生，使用不同的教学方法）、“温故而知新”（复习旧的知识，可以得到新的理解）、“三人行必有我师”（几个人一起走路，其中一定有人能做我的老师）等。",
+            vi: "Khổng Tử sở dĩ được gọi là nhà giáo dục, chủ yếu là vì phương thức giáo dục và quan điểm giáo dục của ông. Trong xã hội phong kiến Trung Quốc, ngoài quý tộc ra, người bình thường không có quyền được hưởng giáo dục. Tuy nhiên, phương thức giáo dục của Khổng Tử rất cởi mở, bất cứ ai chỉ cần thích đều có thể làm học trò của ông. Trong quá trình giảng dạy ông đã đưa ra nhiều quan điểm nổi tiếng, ví dụ “Hữu giáo vô loại”, “Nhân tài thi giáo”, “Ôn cố nhi tri tân”, “Tam nhân hành tất hữu ngã sư”..."
+          },
+          {
+            cn: "孔子一生都在积极传播自己的思想，他的很多观点，即使在今天，也仍然具有非常重要的意义。",
+            vi: "Khổng Tử cả đời đều tích cực truyền bá tư tưởng của mình, rất nhiều quan điểm của ông, cho dù ở ngày nay, cũng vẫn mang ý nghĩa vô cùng quan trọng."
+          }
+        ],
+        vocab: [
+          { word: "思想家", pinyin: "sīxiǎngjiā", pos: "n.", hv: "tư tưởng gia", vi: "nhà tư tưởng", level: "HSK 5" },
+          { word: "儒家", pinyin: "Rújiā", pos: "n.", hv: "Nho gia", vi: "Nho gia, Nho giáo", level: "HSK 6" },
+          { word: "主流", pinyin: "zhǔliú", pos: "n.", hv: "chủ lưu", vi: "dòng chính, chủ lưu", level: "HSK 6" },
+          { word: "巨大", pinyin: "jùdà", pos: "adj.", hv: "cự đại", vi: "to lớn, khổng lồ", level: "HSK 5" },
+          { word: "中庸", pinyin: "zhōngyōng", pos: "n.", hv: "trung dung", vi: "trung dung (tư tưởng Nho giáo)", level: "Ngoài cấp" },
+          { word: "言行", pinyin: "yánxíng", pos: "n.", hv: "ngôn hành", vi: "lời nói và việc làm", level: "HSK 6" },
+          { word: "整理", pinyin: "zhěnglǐ", pos: "v.", hv: "chỉnh lý", vi: "sắp xếp, chỉnh lý", level: "HSK 4" },
+          { word: "著作", pinyin: "zhùzuò", pos: "n.", hv: "trứ tác", vi: "tác phẩm, trước tác", level: "HSK 6" },
+          { word: "道德", pinyin: "dàodé", pos: "n.", hv: "đạo đức", vi: "đạo đức", level: "HSK 5" },
+          { word: "标准", pinyin: "biāozhǔn", pos: "n./adj.", hv: "tiêu chuẩn", vi: "tiêu chuẩn", level: "HSK 4" },
+          { word: "政治", pinyin: "zhèngzhì", pos: "n.", hv: "chính trị", vi: "chính trị", level: "HSK 5" },
+          { word: "强加", pinyin: "qiángjiā", pos: "v.", hv: "cưỡng gia", vi: "áp đặt", level: "Ngoài cấp" },
+          { word: "分配", pinyin: "fēnpèi", pos: "v.", hv: "phân phối", vi: "phân chia, phân phối", level: "HSK 5" },
+          { word: "封建", pinyin: "fēngjiàn", pos: "adj.", hv: "phong kiến", vi: "phong kiến", level: "HSK 6" },
+          { word: "贵族", pinyin: "guìzú", pos: "n.", hv: "quý tộc", vi: "quý tộc", level: "HSK 6" },
+          { word: "权利", pinyin: "quánlì", pos: "n.", hv: "quyền lợi", vi: "quyền lợi", level: "HSK 5" },
+          { word: "开放", pinyin: "kāifàng", pos: "v./adj.", hv: "khai phóng", vi: "cởi mở, mở cửa", level: "HSK 5" },
+          { word: "传播", pinyin: "chuánbō", pos: "v.", hv: "truyền bá", vi: "truyền bá, lan truyền", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "如果……的话", desc: "Cấu trúc giả thiết (nếu như...).", exZh: "如果他还活着的话，到今天已经2500多岁了。", exVi: "Nếu như ông ấy còn sống, đến hôm nay đã hơn 2500 tuổi rồi." },
+          { pattern: "仍", desc: "Hình thức văn viết của 仍然 (vẫn, vẫn còn).", exZh: "儒家的中庸思想在当今中国社会仍有非常广泛的影响。", exVi: "Tư tưởng Trung dung của Nho gia trong xã hội Trung Quốc ngày nay vẫn có ảnh hưởng rất rộng rãi." },
+          { pattern: "之所以……，是因为……", desc: "Cấu trúc giải thích nguyên nhân (sở dĩ..., là vì...).", exZh: "孔子之所以被称为思想家，很大程度上是因为《论语》这本书。", exVi: "Khổng Tử sở dĩ được gọi là nhà tư tưởng, phần lớn là vì cuốn sách Luận Ngữ." },
+          { pattern: "很大程度上", desc: "Biểu thị mức độ tác động chiếm tỷ trọng lớn (phần lớn, ở mức độ rất lớn).", exZh: "孔子之所以被称为思想家，很大程度上是因为《论语》这本书。", exVi: "Khổng Tử sở dĩ được gọi là nhà tư tưởng, phần lớn là vì cuốn sách Luận Ngữ." },
+          { pattern: "即使……，也……", desc: "Biểu thị giả thiết nhượng bộ (cho dù..., cũng...).", exZh: "他的很多观点，即使在今天，也仍然具有非常重要的意义。", exVi: "Rất nhiều quan điểm của ông, cho dù ở ngày nay, cũng vẫn mang ý nghĩa vô cùng quan trọng." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 《论语》是谁写的？",
+            options: ["A. 孔子自己写的", "B. 孔子去世后他的学生们根据他的言行整理而成的", "C. 山东省的学者写的", "D. 封建社会的贵族写的"],
+            answer: 1,
+            explanation: "Đoạn 3: “《论语》并不是孔子自己写的，而是他去世后他的学生们根据他的言行整理而成的。”"
+          },
+          {
+            type: "mcq",
+            question: "2. “对不同的学生，使用不同的教学方法”对应的是孔子的哪句名言？",
+            options: ["A. 有教无类", "B. 因材施教", "C. 温故而知新", "D. 见贤思齐"],
+            answer: 1,
+            explanation: "Đoạn 4 giải thích rõ: “因材施教（对不同的学生，使用不同的教学方法）”。"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：在中国封建社会，所有普通人都可以自由接受教育。",
+            answer: false,
+            explanation: "Sai (×). Đoạn 4: “在中国封建社会，除了贵族，一般人没有受教育的权利。”"
+          },
+          {
+            type: "written",
+            question: "4. 写作实践改写：用“之所以……，是因为……”改写孔子一直活在中国人心里的原因。",
+            answerCn: "孔子之所以在出生于2500多年后的今天还一直活在中国人的心里，是因为孔子的儒家思想后来成了中华民族的主流文化。",
+            answerVi: "Khổng Tử sở dĩ sinh ra hơn 2500 năm rồi mà hôm nay vẫn sống mãi trong lòng người Trung Quốc, là vì tư tưởng Nho gia của Khổng Tử sau này đã trở thành văn hóa chủ lưu của dân tộc Trung Hoa."
+          }
+        ]
+      },
+      {
+        id: 22,
+        mode: "对比论证 · So sánh & Đánh giá",
+        titleCn: "城市和农村：哪儿更适合孩子成长",
+        titleVi: "Thành thị và nông thôn: Nơi nào thích hợp cho trẻ em trưởng thành hơn",
+        focus: "对比与评价 (So sánh và đánh giá)",
+        outline: "说明孩子最好在城市长大 → 城市的医疗和教育条件更好 → 城市能开阔孩子的视野 → 城市的交通更发达方便 → 去农村看一看也是非常必要的",
+        paragraphs: [
+          {
+            cn: "我自己是在农村长大的，毫无疑问，我觉得孩子最好在城市长大。对孩子来说，城市的生活要比农村好得多。和农村相比，城市有更好的学校、医院，更便利的交通，能让孩子更快、更多地了解外面的世界。",
+            vi: "Bản thân tôi lớn lên ở nông thôn, không còn nghi ngờ gì nữa, tôi cảm thấy trẻ em tốt nhất nên lớn lên ở thành phố. Đối với trẻ em mà nói, cuộc sống ở thành phố tốt hơn ở nông thôn nhiều. So với nông thôn, thành phố có trường học, bệnh viện tốt hơn, giao thông thuận tiện hơn, có thể giúp trẻ hiểu biết về thế giới bên ngoài nhanh hơn, nhiều hơn."
+          },
+          {
+            cn: "对所有的父母和孩子来说，健康和教育无疑是两件最重要的事情。一些设施和条件很好的医院一般都在城市，因此，如果孩子在农村病了，几乎没有好医院可以去。而如果生活在城市，这完全不是问题。此外，城市的教育质量一般也比较高。对世界上大多数国家来说，好学校、好老师一般都集中在大城市，城市的教育水平一般比农村高。更重要的是，孩子在城市中接受教育，常常能学到更好的学习方法，养成更好的学习习惯，比农村更有利于培养社会活动能力。",
+            vi: "Đối với tất cả các bậc cha mẹ và con cái mà nói, sức khỏe và giáo dục chắc chắn là hai việc quan trọng nhất. Một số bệnh viện có cơ sở vật chất và điều kiện tốt thường đều ở thành phố, do đó, nếu trẻ bị ốm ở nông thôn thì hầu như không có bệnh viện tốt để đi. Còn nếu sống ở thành phố, điều này hoàn toàn không thành vấn đề. Ngoài ra, chất lượng giáo dục của thành phố nói chung cũng cao hơn. Đối với đa số quốc gia trên thế giới, trường tốt, thầy giỏi thường đều tập trung ở thành phố lớn, trình độ giáo dục thành phố nói chung cao hơn nông thôn. Điều quan trọng hơn là, trẻ em tiếp nhận giáo dục ở thành phố thường học được phương pháp học tập tốt hơn, hình thành thói quen học tập tốt hơn, có lợi cho việc bồi dưỡng năng lực hoạt động xã hội hơn ở nông thôn."
+          },
+          {
+            cn: "其次，孩子生活在城市，在城市长大，会比在农村见到更多的新事物，得到更多的信息，接触到更多的文明。孩子在城市可以通过报纸、电视、网络等各种媒体获得各个方面的信息，迅速了解外面的世界，开阔自己的视野，扩大自己的知识面。同时，由于城市的文化环境比较开放，孩子的见闻也会比在农村生活的孩子多得多。他们会更懂得如何和他人交往，如何去尊重他人。因此，孩子在城市长大，能比较多地了解外面的世界，对他们的未来发展非常有利。",
+            vi: "Thứ hai, trẻ em sống ở thành phố, lớn lên ở thành phố sẽ được thấy nhiều sự vật mới mẻ hơn, nhận được nhiều thông tin hơn, tiếp xúc với nhiều nền văn minh hơn so với ở nông thôn. Trẻ em ở thành phố có thể thông qua báo chí, tivi, mạng internet và các phương tiện truyền thông khác để thu nhận thông tin về mọi mặt, nhanh chóng hiểu về thế giới bên ngoài, mở rộng tầm nhìn, mở rộng diện kiến thức của mình. Đồng thời, do môi trường văn hóa của thành phố khá cởi mở, hiểu biết của trẻ cũng sẽ nhiều hơn hẳn trẻ sống ở nông thôn. Chúng sẽ hiểu hơn cách giao tiếp với người khác, cách tôn trọng người khác. Do đó, trẻ em lớn lên ở thành phố có thể hiểu biết nhiều hơn về thế giới bên ngoài, rất có lợi cho sự phát triển tương lai của chúng."
+          },
+          {
+            cn: "最后，城市的交通发达、方便，如果带孩子出去，可以选择地铁、出租车、公共汽车等不同的交通工具，想去哪儿就去哪儿。相比之下，如果孩子生活在农村，去哪儿都不会那么方便。",
+            vi: "Cuối cùng, giao thông thành phố phát triển, thuận tiện, nếu đưa trẻ ra ngoài có thể chọn tàu điện ngầm, taxi, xe buýt và các phương tiện giao thông khác nhau, muốn đi đâu thì đi đó. So sánh ra thì, nếu trẻ sống ở nông thôn, đi đâu cũng sẽ không thuận tiện như vậy."
+          },
+          {
+            cn: "当然，“读万卷书”还要“行万里路”，如果孩子只是生活在城市这个圈子里，好像也少了点儿什么。因此，利用假期去农村看一看，也是非常必要的。",
+            vi: "Đương nhiên, “đọc vạn cuốn sách” còn phải “đi vạn dặm đường”, nếu trẻ chỉ sống trong cái vòng tròn thành phố này, dường như cũng thiếu đi chút gì đó. Vì vậy, tận dụng kỳ nghỉ về nông thôn xem một chút cũng là điều vô cùng cần thiết."
+          }
+        ],
+        vocab: [
+          { word: "农村", pinyin: "nóngcūn", pos: "n.", hv: "nông thôn", vi: "nông thôn", level: "HSK 5" },
+          { word: "毫无疑问", pinyin: "háo wú yíwèn", pos: "idm.", hv: "hào vô nghi vấn", vi: "không còn nghi ngờ gì nữa", level: "HSK 5" },
+          { word: "便利", pinyin: "biànlì", pos: "adj.", hv: "tiện lợi", vi: "tiện lợi, thuận tiện", level: "HSK 5" },
+          { word: "设施", pinyin: "shèshī", pos: "n.", hv: "thiết thi", vi: "cơ sở vật chất, thiết bị", level: "HSK 5" },
+          { word: "集中", pinyin: "jízhōng", pos: "v./adj.", hv: "tập trung", vi: "tập trung", level: "HSK 5" },
+          { word: "养成", pinyin: "yǎngchéng", pos: "v.", hv: "dưỡng thành", vi: "hình thành (thói quen)", level: "HSK 4" },
+          { word: "培养", pinyin: "péiyǎng", pos: "v.", hv: "bồi dưỡng", vi: "bồi dưỡng, nuôi dưỡng", level: "HSK 4" },
+          { word: "接触", pinyin: "jiēchù", pos: "v.", hv: "tiếp xúc", vi: "tiếp xúc", level: "HSK 5" },
+          { word: "文明", pinyin: "wénmíng", pos: "n./adj.", hv: "văn minh", vi: "văn minh", level: "HSK 5" },
+          { word: "媒体", pinyin: "méitǐ", pos: "n.", hv: "môi thể", vi: "phương tiện truyền thông", level: "HSK 5" },
+          { word: "迅速", pinyin: "xùnsù", pos: "adj.", hv: "tấn tốc", vi: "nhanh chóng", level: "HSK 5" },
+          { word: "开阔", pinyin: "kāikuò", pos: "v./adj.", hv: "khai khoát", vi: "mở rộng, thoáng đãng", level: "HSK 6" },
+          { word: "视野", pinyin: "shìyě", pos: "n.", hv: "thị dã", vi: "tầm nhìn, tầm mắt", level: "HSK 6" },
+          { word: "见闻", pinyin: "jiànwén", pos: "n.", hv: "kiến văn", vi: "kiến thức, điều tai nghe mắt thấy", level: "Ngoài cấp" },
+          { word: "交往", pinyin: "jiāowǎng", pos: "v.", hv: "giao vãng", vi: "giao tiếp, qua lại", level: "HSK 5" },
+          { word: "尊重", pinyin: "zūnzhòng", pos: "v.", hv: "tôn trọng", vi: "tôn trọng", level: "HSK 4" },
+          { word: "圈子", pinyin: "quānzi", pos: "n.", hv: "quyển tử", vi: "vòng tròn, phạm vi", level: "HSK 6" }
+        ],
+        structures: [
+          { pattern: "毫无疑问", desc: "Thành ngữ biểu thị sự khẳng định chắc chắn (không còn nghi ngờ gì nữa).", exZh: "我自己是在农村长大的，毫无疑问，我觉得孩子最好在城市长大。", exVi: "Bản thân tôi lớn lên ở nông thôn, không còn nghi ngờ gì nữa, tôi thấy trẻ em tốt nhất nên lớn lên ở thành phố." },
+          { pattern: "对……来说", desc: "Đưa ra góc độ, lập trường của đối tượng được nhắc đến (đối với... mà nói).", exZh: "对孩子来说，城市的生活要比农村好得多。", exVi: "Đối với trẻ em mà nói, cuộc sống ở thành phố tốt hơn ở nông thôn nhiều." },
+          { pattern: "和……相比", desc: "Cấu trúc đối chiếu hai sự vật, hoàn cảnh (so với...).", exZh: "和农村相比，城市有更好的学校、医院，更便利的交通。", exVi: "So với nông thôn, thành phố có trường học, bệnh viện tốt hơn và giao thông thuận tiện hơn." },
+          { pattern: "更重要的是", desc: "Nhấn mạnh luận điểm quan trọng hơn ở phía sau (điều quan trọng hơn là).", exZh: "更重要的是，孩子在城市中接受教育，常常能学到更好的学习方法。", exVi: "Điều quan trọng hơn là trẻ em tiếp nhận giáo dục ở thành phố thường học được phương pháp học tập tốt hơn." },
+          { pattern: "想 + v. + pron. (nghi vấn) + 就 + v. + pron. (nghi vấn)", desc: "Biểu thị sự tự do, thuận tiện không bị hạn chế.", exZh: "城市的交通发达、方便，想去哪儿就去哪儿。", exVi: "Giao thông thành phố phát triển, thuận tiện, muốn đi đâu thì đi đó." },
+          { pattern: "相比之下", desc: "Cụm từ nối chuyển sang vế đối lập sau khi so sánh (so sánh ra thì, ngược lại).", exZh: "相比之下，如果孩子生活在农村，去哪儿都不会那么方便。", exVi: "So sánh ra thì, nếu trẻ sống ở nông thôn, đi đâu cũng sẽ không thuận tiện như vậy." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 作者是在哪里长大的？他的观点是什么？",
+            options: ["A. 在城市长大，觉得农村更好", "B. 在农村长大，觉得孩子最好在城市长大", "C. 在农村长大，觉得农村更适合孩子", "D. 在城市长大，觉得城市压力太大"],
+            answer: 1,
+            explanation: "Đoạn 1: “我自己是在农村长大的，毫无疑问，我觉得孩子最好在城市长大。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 对所有的父母和孩子来说，哪两件事最重要？",
+            options: ["A. 交通和娱乐", "B. 住房和工作", "C. 健康和教育", "D. 金钱和地位"],
+            answer: 2,
+            explanation: "Đoạn 2: “对所有的父母和孩子来说，健康和教育无疑是两件最重要的事情。”"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：作者认为孩子只需要生活在城市，完全没有必要去农村看一看。",
+            answer: false,
+            explanation: "Sai (×). Đoạn 5: “因此，利用假期去农村看一看，也是非常必要的。”"
+          },
+          {
+            type: "written",
+            question: "4. 写作实践改写：用“毫无疑问”改写“对所有的父母和孩子来说，健康和教育无疑是两件最重要的事情。”",
+            answerCn: "对所有的父母和孩子来说，健康和教育毫无疑问是两件最重要的事情。",
+            answerVi: "Đối với tất cả các bậc cha mẹ và con cái, sức khỏe và giáo dục không còn nghi ngờ gì nữa là hai điều quan trọng nhất."
+          }
+        ]
+      },
+      {
+        id: 23,
+        mode: "限时想象 · Viết giới hạn thời gian",
+        titleCn: "当世界末日到来",
+        titleVi: "Khi ngày tận thế đến",
+        focus: "限时完成作文 (Hoàn thành bài viết trong thời gian quy định)",
+        outline: "世界末日通知 → 制造宇宙飞船（仅能坐5人） → 讨论投票选出5个行业的人（医生、农民、植物学家、动物学家、警察） → 分别说明选择理由",
+        paragraphs: [
+          {
+            cn: "世界末日到了。“世界安全委员会”已经向全世界发出通知，两天以后，地球将从宇宙中彻底消失。关于世界末日的说法，已经谈论了几百年，对于这一天的到来，人们都很平静。",
+            vi: "Ngày tận thế đã đến. “Ủy ban An ninh Thế giới” đã phát thông báo tới toàn thế giới, hai ngày nữa Trái Đất sẽ hoàn toàn biến mất khỏi vũ trụ. Về lời đồn ngày tận thế, người ta đã bàn tán suốt mấy trăm năm, đối với sự xuất hiện của ngày này, mọi người đều rất bình tĩnh."
+          },
+          {
+            cn: "为了不让人类彻底灭绝，委员会早在5年以前就花很多钱制造了一艘宇宙飞船，打算把人类转移到外星球上。可是飞船太小了，里面装上生活必需品、小动物、植物的种子以后，最多还能坐5个人。为此，委员会专门成立了一个小组，讨论到底让谁上飞船离开地球的问题。",
+            vi: "Để không khiến nhân loại bị tuyệt chủng hoàn toàn, ủy ban từ 5 năm trước đã chi rất nhiều tiền chế tạo một con tàu vũ trụ, dự định di dời loài người lên hành tinh khác. Nhưng tàu vũ trụ quá nhỏ, sau khi chất lên nhu yếu phẩm sinh hoạt, động vật nhỏ, hạt giống thực vật thì tối đa chỉ có thể ngồi thêm 5 người. Vì việc này, ủy ban đã thành lập riêng một tổ chuyên trách để thảo luận vấn đề rốt cuộc nên cho ai lên tàu rời khỏi Trái Đất."
+          },
+          {
+            cn: "专门小组首先从世界各国找到了15个不同行业的人，分别是：工人、农民、教师、科学家、数学家、植物学家、动物学家、总统、医生、律师、司机、厨师、演员、警察、军人，打算从中选择5个，让他们离开地球。这15个人，到底谁该留下、谁该离开呢？经过讨论和投票，他们决定让医生、农民、植物学家、动物学家和警察坐飞船离开地球。",
+            vi: "Tổ chuyên trách đầu tiên tìm ra 15 người thuộc các ngành nghề khác nhau từ các nước trên thế giới, lần lượt là: công nhân, nông dân, giáo viên, nhà khoa học, nhà toán học, nhà thực vật học, nhà động vật học, tổng thống, bác sĩ, luật sư, tài xế, đầu bếp, diễn viên, cảnh sát, quân nhân, dự định chọn ra 5 người trong số đó để họ rời khỏi Trái Đất. Trong 15 người này, rốt cuộc ai nên ở lại, ai nên rời đi? Sau khi thảo luận và bỏ phiếu, họ quyết định để bác sĩ, nông dân, nhà thực vật học, nhà động vật học và cảnh sát ngồi tàu vũ trụ rời khỏi Trái Đất."
+          },
+          {
+            cn: "人类到了外星球，由于环境的原因，身体可能会非常不舒服，甚至会生病，因此医生对他们来说十分重要。另外，五个人到外星球后还要想办法让人类的生命延续下去，这时，医生也是其他行业的人代替不了的。",
+            vi: "Con người khi đến hành tinh khác, do nguyên nhân môi trường nên cơ thể có thể sẽ rất khó chịu, thậm chí bị ốm, vì vậy bác sĩ đối với họ vô cùng quan trọng. Ngoài ra, năm người sau khi tới hành tinh khác còn phải tìm cách để sinh mệnh loài người tiếp tục duy trì, lúc này bác sĩ cũng là người mà các ngành nghề khác không thể thay thế."
+          },
+          {
+            cn: "选择植物学家和动物学家，是为了到外星球上研究植物和动物的生长。虽然五个人带了很多植物的种子和小动物，但这些种子能否在外星球上长成植物，这些动物能否在外星球上生存下来，都还不能确定。植物学家和动物学家或许可以解决这个问题。",
+            vi: "Chọn nhà thực vật học và nhà động vật học là để lên hành tinh khác nghiên cứu sự sinh trưởng của thực vật và động vật. Tuy năm người mang theo rất nhiều hạt giống thực vật và động vật nhỏ, nhưng những hạt giống này có thể mọc thành cây trên hành tinh khác hay không, những động vật này có thể sinh tồn trên hành tinh khác hay không đều chưa thể chắc chắn. Nhà thực vật học và nhà động vật học có lẽ có thể giải quyết vấn đề này."
+          },
+          {
+            cn: "粮食和食物是生活必需品，农民可以在植物学家的帮助下，种植并生产出大量的粮食，解决人们的吃饭问题。因此，农民也被带上了飞船。到了外星球，如果人类的数量越来越多，人与人之间可能会发生一些矛盾，所以警察也被留在了飞船上。",
+            vi: "Lương thực và thực phẩm là nhu yếu phẩm sinh hoạt, nông dân có thể dưới sự giúp đỡ của nhà thực vật học trồng trọt và sản xuất ra lượng lớn lương thực, giải quyết vấn đề ăn uống của mọi người. Vì vậy, nông dân cũng được đưa lên tàu vũ trụ. Khi tới hành tinh khác, nếu số lượng con người ngày càng đông, giữa người với người có thể sẽ nảy sinh một số mâu thuẫn, nên cảnh sát cũng được giữ lại trên tàu."
+          }
+        ],
+        vocab: [
+          { word: "世界末日", pinyin: "shìjiè mòrì", pos: "n.", hv: "thế giới mạt nhật", vi: "ngày tận thế", level: "Ngoài cấp" },
+          { word: "委员会", pinyin: "wěiyuánhuì", pos: "n.", hv: "ủy viên hội", vi: "ủy ban", level: "HSK 6" },
+          { word: "宇宙", pinyin: "yǔzhòu", pos: "n.", hv: "vũ trụ", vi: "vũ trụ", level: "HSK 5" },
+          { word: "彻底", pinyin: "chèdǐ", pos: "adj./adv.", hv: "triệt để", vi: "triệt để, hoàn toàn", level: "HSK 5" },
+          { word: "消失", pinyin: "xiāoshī", pos: "v.", hv: "tiêu thất", vi: "biến mất", level: "HSK 5" },
+          { word: "灭绝", pinyin: "mièjué", pos: "v.", hv: "diệt tuyệt", vi: "tuyệt chủng, diệt vong", level: "HSK 6" },
+          { word: "制造", pinyin: "zhìzào", pos: "v.", hv: "chế tạo", vi: "chế tạo, sản xuất", level: "HSK 5" },
+          { word: "转移", pinyin: "zhuǎnyí", pos: "v.", hv: "chuyển di", vi: "di dời, chuyển dịch", level: "HSK 6" },
+          { word: "必需品", pinyin: "bìxūpǐn", pos: "n.", hv: "tất nhu phẩm", vi: "nhu yếu phẩm", level: "HSK 5" },
+          { word: "种子", pinyin: "zhǒngzi", pos: "n.", hv: "chủng tử", vi: "hạt giống", level: "HSK 5" },
+          { word: "行业", pinyin: "hángyè", pos: "n.", hv: "hàng nghiệp", vi: "ngành nghề", level: "HSK 5" },
+          { word: "总统", pinyin: "zǒngtǒng", pos: "n.", hv: "tổng thống", vi: "tổng thống", level: "HSK 5" },
+          { word: "律师", pinyin: "lǜshī", pos: "n.", hv: "luật sư", vi: "luật sư", level: "HSK 4" },
+          { word: "投票", pinyin: "tóupiào", pos: "vo.", hv: "đầu phiếu", vi: "bỏ phiếu", level: "HSK 6" },
+          { word: "甚至", pinyin: "shènzhì", pos: "adv./conj.", hv: "thậm chí", vi: "thậm chí", level: "HSK 4" },
+          { word: "延续", pinyin: "yánxù", pos: "v.", hv: "duyên tục", vi: "duy trì, nối tiếp", level: "HSK 6" },
+          { word: "粮食", pinyin: "liángshi", pos: "n.", hv: "lương thực", vi: "lương thực", level: "HSK 5" },
+          { word: "种植", pinyin: "zhòngzhí", pos: "v.", hv: "chủng thực", vi: "trồng trọt", level: "HSK 6" },
+          { word: "矛盾", pinyin: "máodùn", pos: "n./adj.", hv: "mâu thuẫn", vi: "mâu thuẫn", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "为了……", desc: "Biểu thị mục đích của hành động (để...).", exZh: "为了不让人类彻底灭绝，委员会早在5年以前就制造了一艘宇宙飞船。", exVi: "Để không khiến nhân loại bị tuyệt chủng hoàn toàn, ủy ban từ 5 năm trước đã chế tạo một con tàu vũ trụ." },
+          { pattern: "为此", desc: "Đại từ chỉ thị trong văn viết (vì việc này, chính vì vậy).", exZh: "为此，委员会专门成立了一个小组，讨论到底让谁上飞船。", exVi: "Chính vì việc này, ủy ban đã thành lập riêng một tổ chuyên trách để thảo luận rốt cuộc nên cho ai lên tàu." },
+          { pattern: "……，甚至……", desc: "Biểu thị mức độ tăng tiến sâu hơn (thậm chí).", exZh: "身体可能会非常不舒服，甚至会生病。", exVi: "Cơ thể có thể sẽ rất khó chịu, thậm chí sẽ bị bệnh." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 宇宙飞船装上生活必需品、小动物和植物种子后，最多还能坐几个人？",
+            options: ["A. 15个人", "B. 5个人", "C. 10个人", "D. 3个人"],
+            answer: 1,
+            explanation: "Đoạn 2: “里面装上生活必需品、小动物、植物的种子以后，最多还能坐5个人。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 最终投票选出的5个人是哪些行业？",
+            options: ["A. 总统、科学家、律师、医生、军人", "B. 医生、农民、植物学家、动物学家、警察", "C. 教师、厨师、司机、工人、演员", "D. 数学家、科学家、医生、农民、警察"],
+            answer: 1,
+            explanation: "Đoạn 3: “经过讨论和投票，他们决定让医生、农民、植物学家、动物学家和警察坐飞船离开地球。”"
+          },
+          {
+            type: "tf",
+            question: "3. 判断正误：带警察上飞船是因为外星球上已经有很多坏人。",
+            answer: false,
+            explanation: "Sai (×). Đoạn 6: “如果人类的数量越来越多，人与人之间可能会发生一些矛盾，所以警察也被留在了飞船上。”"
+          }
+        ]
+      },
+      {
+        id: 24,
+        mode: "图表分析 · Phân tích biểu đồ",
+        titleCn: "出行方式的变化",
+        titleVi: "Sự thay đổi của phương thức đi lại",
+        focus: "图表分析 (Phân tích số liệu biểu đồ)",
+        outline: "文章先指出从1990年到2010年，人们的出行方式发生了很大变化，然后指出第一个显著的变化（骑自行车的人减少，坐地铁的人增加），接着又指出第二个显著的变化（私家车数量增加，坐公共汽车的人减少），然后又指出选择坐出租车和步行的人数没有变化，最后，总结全文并提出建议。",
+        paragraphs: [
+          {
+            cn: "从以上图表可以看出，1990~2010年，人们对公共汽车、私家车、出租车、地铁、自行车等交通工具的选择发生了很大变化。",
+            vi: "Từ biểu đồ trên có thể thấy, giai đoạn 1990~2010, sự lựa chọn của mọi người đối với các phương tiện giao thông như xe buýt, xe ô tô cá nhân, taxi, tàu điện ngầm, xe đạp... đã xảy ra sự thay đổi rất lớn."
+          },
+          {
+            cn: "上图中，一个最显著的变化，就是越来越多的人放弃了骑自行车，而选择坐地铁出行。2010年骑自行车出行的人数仅占5%，比1990年降低了20%。1990年，只有15%的人会选择坐地铁出行，而到了2010年，选择坐地铁出行的人数增加到了30%，是1990年的2倍。值得注意的是，自行车本来是一种非常绿色的出行方式，但选择骑自行车的人数却一直在下降，原因很值得调查。",
+            vi: "Trong biểu đồ trên, một sự thay đổi rõ rệt nhất chính là ngày càng nhiều người từ bỏ đi xe đạp mà chọn đi tàu điện ngầm. Năm 2010 số người đi lại bằng xe đạp chỉ chiếm 5%, giảm 20% so với năm 1990. Năm 1990, chỉ có 15% người chọn đi tàu điện ngầm, nhưng đến năm 2010, số người chọn đi tàu điện ngầm đã tăng lên tới 30%, gấp 2 lần năm 1990. Điều đáng chú ý là, xe đạp vốn là một phương thức đi lại vô cùng xanh sạch, nhưng số người chọn đi xe đạp lại giảm liên tục, nguyên nhân rất đáng để điều tra."
+          },
+          {
+            cn: "另一个显著的变化是，私家车的数量在逐渐增加。从1990年到2000年，开私家车出行的人数增加了5%，2010年又在2000年的基础上增加了5%，达到20%。私家车数量的增加，以及越来越多的人选择坐地铁出行，可能是造成坐公共汽车出行人数减少的原因。和2000年相比，2010年选择公共汽车出行的人数只有30%，减少了10%。私家车数量不断增长，说明人们的生活水平在不断提高，但私家车数量的迅速增长，也会对城市的交通造成很大的压力。",
+            vi: "Một sự thay đổi rõ rệt khác là, số lượng xe ô tô cá nhân đang tăng dần. Từ năm 1990 đến năm 2000, số người lái xe cá nhân đi lại tăng 5%, năm 2010 lại tăng thêm 5% trên cơ sở của năm 2000, đạt mức 20%. Sự gia tăng số lượng xe cá nhân, cùng với việc ngày càng nhiều người chọn đi tàu điện ngầm, có thể là nguyên nhân dẫn đến việc giảm số người đi xe buýt. So với năm 2000, năm 2010 số người chọn đi xe buýt chỉ còn 30%, giảm 10%. Số lượng xe cá nhân không ngừng tăng trưởng chứng tỏ mức sống của người dân đang không ngừng nâng cao, nhưng sự tăng trưởng nhanh chóng của xe cá nhân cũng sẽ gây ra áp lực rất lớn cho giao thông thành phố."
+          },
+          {
+            cn: "和其他交通工具相比，选择坐出租车出行的人数从2000年到2010年没有变化，而选择步行的人数20年来一直没有变化。",
+            vi: "So với các phương tiện giao thông khác, số người chọn đi taxi từ năm 2000 đến năm 2010 không thay đổi, còn số người chọn đi bộ suốt 20 năm qua luôn không thay đổi."
+          },
+          {
+            cn: "总之，20年来，公共交通的发展非常迅速，特别是地铁。但选择公共汽车人数的减少，私家车数量的增长，可能会给城市交通和环境带来比较多的问题。政府部门应该进一步发展公共交通，鼓励人们选择公共汽车、地铁等公共交通工具，或骑自行车出行。",
+            vi: "Tóm lại, 20 năm qua, sự phát triển của giao thông công cộng vô cùng nhanh chóng, đặc biệt là tàu điện ngầm. Nhưng sự sụt giảm số người đi xe buýt và sự gia tăng số lượng xe cá nhân có thể sẽ mang lại khá nhiều vấn đề cho giao thông và môi trường đô thị. Các cơ quan chính phủ nên phát triển giao thông công cộng hơn nữa, khuyến khích mọi người chọn các phương tiện công cộng như xe buýt, tàu điện ngầm, hoặc đi xe đạp."
+          }
+        ],
+        vocab: [
+          { word: "图表", pinyin: "túbiǎo", pos: "n.", hv: "đồ biểu", vi: "biểu đồ", level: "HSK 6" },
+          { word: "显著", pinyin: "xiǎnzhù", pos: "adj.", hv: "hiển trứ", vi: "rõ rệt, nổi bật", level: "HSK 5" },
+          { word: "放弃", pinyin: "fàngqì", pos: "v.", hv: "phóng khí", vi: "từ bỏ", level: "HSK 4" },
+          { word: "占", pinyin: "zhàn", pos: "v.", hv: "chiếm", vi: "chiếm (tỷ lệ)", level: "HSK 5" },
+          { word: "降低", pinyin: "jiàngdī", pos: "v.", hv: "giáng đê", vi: "giảm xuống, hạ thấp", level: "HSK 4" },
+          { word: "调查", pinyin: "diàochá", pos: "v./n.", hv: "điều tra", vi: "điều tra, khảo sát", level: "HSK 4" },
+          { word: "逐渐", pinyin: "zhújiàn", pos: "adv.", hv: "trục tiệm", vi: "dần dần", level: "HSK 5" },
+          { word: "基础", pinyin: "jīchǔ", pos: "n.", hv: "cơ sở", vi: "cơ sở, nền tảng", level: "HSK 4" },
+          { word: "造成", pinyin: "zàochéng", pos: "v.", hv: "tạo thành", vi: "gây ra, tạo thành", level: "HSK 5" },
+          { word: "减少", pinyin: "jiǎnshǎo", pos: "v.", hv: "giảm thiểu", vi: "giảm bớt", level: "HSK 4" },
+          { word: "增长", pinyin: "zēngzhǎng", pos: "v.", hv: "tăng trưởng", vi: "tăng trưởng", level: "HSK 5" },
+          { word: "部门", pinyin: "bùmén", pos: "n.", hv: "bộ môn", vi: "bộ phận, cơ quan", level: "HSK 5" },
+          { word: "进一步", pinyin: "jìnyíbù", pos: "adv.", hv: "tiến nhất bộ", vi: "tiến thêm một bước", level: "HSK 5" },
+          { word: "鼓励", pinyin: "gǔlì", pos: "v.", hv: "cổ lệ", vi: "khuyến khích, cổ vũ", level: "HSK 4" }
+        ],
+        structures: [
+          { pattern: "从……看出", desc: "Dẫn ra kết luận rút được từ số liệu, biểu đồ.", exZh: "从以上图表可以看出，1990~2010年，人们的出行方式发生了很大变化。", exVi: "Từ biểu đồ trên có thể thấy, giai đoạn 1990~2010, phương thức đi lại của mọi người đã có sự thay đổi lớn." },
+          { pattern: "占 + 比例，比……", desc: "Nêu tỷ lệ phần trăm và so sánh mức tăng giảm.", exZh: "2010年骑自行车出行的人数仅占5%，比1990年降低了20%。", exVi: "Năm 2010 số người đi lại bằng xe đạp chỉ chiếm 5%, giảm 20% so với năm 1990." },
+          { pattern: "v. (biểu thị biến đổi) + 到", desc: "Biểu thị sự tăng hoặc giảm đạt tới một mức cụ thể.", exZh: "到了2010年，选择坐地铁出行的人数增加到了30%。", exVi: "Đến năm 2010, số người chọn đi tàu điện ngầm đã tăng lên tới 30%." },
+          { pattern: "是 + đối tượng so sánh + 的 + num. + 倍", desc: "Biểu thị mức tăng gấp bao nhiêu lần.", exZh: "到了2010年，选择坐地铁出行的人数增加到了30%，是1990年的2倍。", exVi: "Đến năm 2010, số người đi tàu điện ngầm tăng lên 30%, gấp 2 lần năm 1990." },
+          { pattern: "在……基础上", desc: "Biểu thị sự phát triển, tăng thêm dựa trên nền tảng có sẵn.", exZh: "2010年又在2000年的基础上增加了5%，达到20%。", exVi: "Năm 2010 lại tăng thêm 5% trên cơ sở của năm 2000, đạt mức 20%." },
+          { pattern: "总之", desc: "Liên từ tổng kết toàn bộ nội dung đã phân tích ở trên (tóm lại).", exZh: "总之，20年来，公共交通的发展非常迅速，特别是地铁。", exVi: "Tóm lại, 20 năm qua, giao thông công cộng phát triển rất nhanh chóng, đặc biệt là tàu điện ngầm." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 2010年选择坐地铁出行的人数占多少？是1990年的几倍？",
+            options: ["A. 占15%，是1990年的2倍", "B. 占30%，是1990年的2倍", "C. 占20%，是1990年的3倍", "D. 占5%，比1990年降低了20%"],
+            answer: 1,
+            explanation: "Đoạn 2: “1990年，只有15%的人会选择坐地铁出行，而到了2010年，选择坐地铁出行的人数增加到了30%，是1990年的2倍。”"
+          },
+          {
+            type: "tf",
+            question: "2. 判断正误：20年来，选择步行出行的人数一直没有变化。",
+            answer: true,
+            explanation: "Đúng (√). Đoạn 4: “而选择步行的人数20年来一直没有变化。”"
+          },
+          {
+            type: "written",
+            question: "3. 写作实践改写：用“和……相比，……”改写“2010年骑自行车出行的人数仅占5%，比1990年降低了20%。”",
+            answerCn: "和1990年相比，2010年骑自行车出行的人数降低了20%，仅占5%。",
+            answerVi: "So với năm 1990, năm 2010 số người đi lại bằng xe đạp đã giảm 20%, chỉ chiếm 5%."
+          }
+        ]
+      },
+      {
+        id: 25,
+        mode: "议论分析 · Phân tích vấn đề xã hội",
+        titleCn: "该不该限制使用私家车",
+        titleVi: "Có nên hạn chế sử dụng xe ô tô cá nhân không",
+        focus: "分析问题 (Phân tích vấn đề đa chiều)",
+        outline: "提出问题（私家车增多带来问题，政府尝试限制） → 分析限制使用私家车的弊端（给部分人带来不便） → 分析限制使用私家车的好处（降低拥挤、减少污染、节省能源） → 结论",
+        paragraphs: [
+          {
+            cn: "近年来，随着社会生活水平的提高，私家车的数量越来越多。私家车数量的迅速增加，对城市产生了巨大影响，交通拥挤、环境污染、能源消耗、道路安全等已经成为人们广泛讨论的话题。政府部门正在尝试通过限制使用、提高油价等办法，减少人们使用私家车。",
+            vi: "Những năm gần đây, cùng với sự nâng cao của mức sống xã hội, số lượng xe ô tô cá nhân ngày càng nhiều. Sự gia tăng nhanh chóng của xe cá nhân đã tạo ra ảnh hưởng to lớn đối với thành phố, ùn tắc giao thông, ô nhiễm môi trường, tiêu hao năng lượng, an toàn đường bộ... đã trở thành chủ đề được mọi người thảo luận rộng rãi. Các cơ quan chính phủ đang thử nghiệm thông qua các biện pháp như hạn chế sử dụng, tăng giá xăng để giảm việc người dân sử dụng xe cá nhân."
+          },
+          {
+            cn: "限制使用私家车，给某些上班族造成了一定的困难。例如，对于商务人士来说，如果不能使用自己的汽车，就会产生很多困难，如因为地铁、公共汽车、出租车等交通工具的不便，他们可能会因迟到而耽误事。此外，对于一些残疾人和有孩子的家庭来说，开自己的汽车去医院、幼儿园等也是非常重要的，如果限制私家车使用，也会给这些人造成很多不便。",
+            vi: "Hạn chế sử dụng xe cá nhân đã gây ra khó khăn nhất định cho một số người đi làm. Ví dụ, đối với giới doanh nhân mà nói, nếu không thể sử dụng ô tô của mình thì sẽ nảy sinh nhiều khó khăn, như vì sự bất tiện của các phương tiện giao thông như tàu điện ngầm, xe buýt, taxi, họ có thể do đến muộn mà làm lỡ việc. Ngoài ra, đối với một số người khuyết tật và các gia đình có con nhỏ, lái xe riêng đi bệnh viện, nhà trẻ... cũng vô cùng quan trọng, nếu hạn chế sử dụng xe cá nhân thì cũng gây ra nhiều bất tiện cho những người này."
+          },
+          {
+            cn: "然而，限制使用私家车的好处远远大于坏处。首先，减少使用私家车可以大大降低交通拥挤。汽车数量不断增加，给城市交通造成了巨大的压力。虽然公共交通越来越发达，但好像远远不能解决交通拥挤的问题。限制使用私家车，无疑可以减轻交通压力，大大减少人们花在道路上的时间。这样，即使商务人士不开车，也能按时参加商务会议，按时与客户见面。对残疾人和有孩子的家庭来说，选择地铁、公共汽车、出租车等公共交通工具，也可能会比开私家车方便得多。其次，限制使用私家车、鼓励人们选用公共交通工具，可以大大减少城市的污染。最后，限制使用私家车还可以大大降低能源消耗。私家车使用的汽油、天然气等都是不可再生能源，减少使用私家车，就能大大节省这些能源。",
+            vi: "Tuy nhiên, lợi ích của việc hạn chế sử dụng xe cá nhân lớn hơn tác hại rất nhiều. Đầu tiên, giảm sử dụng xe cá nhân có thể giảm đáng kể tình trạng ùn tắc giao thông. Số lượng ô tô không ngừng tăng đã gây ra áp lực khổng lồ cho giao thông đô thị. Tuy giao thông công cộng ngày càng phát triển, nhưng dường như vẫn chưa thể giải quyết được vấn đề ùn tắc. Hạn chế sử dụng xe cá nhân chắc chắn có thể giảm nhẹ áp lực giao thông, giảm đáng kể thời gian mọi người tiêu tốn trên đường. Như vậy, cho dù doanh nhân không lái xe cũng có thể tham dự hội nghị thương mại đúng giờ, gặp gỡ khách hàng đúng hẹn. Đối với người khuyết tật và gia đình có con nhỏ, chọn phương tiện công cộng như tàu điện ngầm, xe buýt, taxi có khi còn thuận tiện hơn lái xe riêng nhiều. Thứ hai, hạn chế dùng xe cá nhân, khuyến khích mọi người dùng phương tiện công cộng có thể giảm đáng kể ô nhiễm thành phố. Cuối cùng, hạn chế dùng xe cá nhân còn có thể giảm đáng kể tiêu hao năng lượng. Xăng, khí đốt tự nhiên mà xe cá nhân sử dụng đều là năng lượng không thể tái tạo, giảm dùng xe cá nhân sẽ tiết kiệm được rất nhiều nguồn năng lượng này."
+          },
+          {
+            cn: "总之，限制使用私家车，有利有弊，但综合来看，利大于弊。",
+            vi: "Tóm lại, hạn chế sử dụng xe cá nhân có lợi có hại, nhưng nhìn một cách tổng thể, lợi lớn hơn hại."
+          }
+        ],
+        vocab: [
+          { word: "限制", pinyin: "xiànzhì", pos: "v./n.", hv: "hạn chế", vi: "hạn chế", level: "HSK 5" },
+          { word: "随着", pinyin: "suízhe", pos: "prep.", hv: "tùy trước", vi: "cùng với, theo đà", level: "HSK 4" },
+          { word: "污染", pinyin: "wūrǎn", pos: "v./n.", hv: "ô nhiễm", vi: "ô nhiễm", level: "HSK 4" },
+          { word: "能源", pinyin: "néngyuán", pos: "n.", hv: "năng nguyên", vi: "năng lượng", level: "HSK 5" },
+          { word: "消耗", pinyin: "xiāohào", pos: "v./n.", hv: "tiêu hao", vi: "tiêu hao, tiêu thụ", level: "HSK 5" },
+          { word: "尝试", pinyin: "chángshì", pos: "v./n.", hv: "thường thí", vi: "thử, thử nghiệm", level: "HSK 5" },
+          { word: "商务", pinyin: "shāngwù", pos: "n.", hv: "thương vụ", vi: "thương mại, kinh doanh", level: "HSK 5" },
+          { word: "耽误", pinyin: "dānwu", pos: "v.", hv: "đam ngộ", vi: "làm lỡ, trì hoãn", level: "HSK 5" },
+          { word: "残疾人", pinyin: "cánjírén", pos: "n.", hv: "tàn tật nhân", vi: "người khuyết tật", level: "HSK 5" },
+          { word: "无疑", pinyin: "wúyí", pos: "adv.", hv: "vô nghi", vi: "không nghi ngờ gì", level: "HSK 5" },
+          { word: "客户", pinyin: "kèhù", pos: "n.", hv: "khách hộ", vi: "khách hàng", level: "HSK 5" },
+          { word: "天然气", pinyin: "tiānránqì", pos: "n.", hv: "thiên nhiên khí", vi: "khí đốt tự nhiên", level: "Ngoài cấp" },
+          { word: "节省", pinyin: "jiéshěng", pos: "v.", hv: "tiết tỉnh", vi: "tiết kiệm", level: "HSK 5" },
+          { word: "弊", pinyin: "bì", pos: "n.", hv: "tệ", vi: "cái hại, nhược điểm", level: "HSK 6" },
+          { word: "综合", pinyin: "zōnghé", pos: "v./adj.", hv: "tổng hợp", vi: "tổng hợp", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "随着", desc: "Giới từ biểu thị sự biến đổi kéo theo sự biến đổi khác.", exZh: "随着社会生活水平的提高，私家车的数量越来越多。", exVi: "Cùng với sự nâng cao của mức sống xã hội, số lượng xe ô tô cá nhân ngày càng nhiều." },
+          { pattern: "通过……，……", desc: "Biểu thị phương thức, biện pháp để đạt được mục đích.", exZh: "政府部门正在尝试通过限制使用、提高油价等办法，减少人们使用私家车。", exVi: "Cơ quan chính phủ đang thử nghiệm thông qua các biện pháp như hạn chế sử dụng, tăng giá xăng để giảm việc người dân dùng xe cá nhân." },
+          { pattern: "因……而……", desc: "Cấu trúc nguyên nhân - kết quả dùng trong văn viết (do... mà...).", exZh: "他们可能会因迟到而耽误事。", exVi: "Họ có thể do đến muộn mà làm lỡ việc." },
+          { pattern: "远远", desc: "Phó từ chỉ mức độ chênh lệch rất lớn (vượt xa, hơn hẳn).", exZh: "然而，限制使用私家车的好处远远大于坏处。", exVi: "Tuy nhiên, lợi ích của việc hạn chế sử dụng xe cá nhân lớn hơn tác hại rất nhiều." },
+          { pattern: "综合来看", desc: "Cụm từ tổng hợp đánh giá từ nhiều khía cạnh (nhìn một cách tổng thể).", exZh: "总之，限制使用私家车，有利有弊，但综合来看，利大于弊。", exVi: "Tóm lại, hạn chế sử dụng xe cá nhân có lợi có hại, nhưng nhìn một cách tổng thể, lợi lớn hơn hại." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 作者认为限制使用私家车的三个好处是什么？",
+            options: ["A. 降低交通拥挤、减少城市污染、降低能源消耗", "B. 提高油价、方便商务人士、增加政府收入", "C. 促进汽车销售、改善道路安全、方便老人", "D. 减少公交车数量、提高地铁速度、节省停车费"],
+            answer: 0,
+            explanation: "Đoạn 3 liệt kê: 首先降低交通拥挤；其次大大减少城市的污染；最后大大降低能源消耗。"
+          },
+          {
+            type: "tf",
+            question: "2. 判断正误：作者的最终结论是限制使用私家车弊大于利。",
+            answer: false,
+            explanation: "Sai (×). Câu cuối bài viết: “总之，限制使用私家车，有利有弊，但综合来看，利大于弊。”"
+          },
+          {
+            type: "written",
+            question: "3. 写作实践改写：用“随着”改写“私家车数量的迅速增加，对城市产生了巨大影响……”",
+            answerCn: "随着私家车数量的迅速增加，城市受到了巨大的影响，交通拥挤、环境污染、能源消耗、道路安全等已经成为人们广泛讨论的话题。",
+            answerVi: "Cùng với sự gia tăng nhanh chóng của số lượng xe cá nhân, thành phố đã chịu ảnh hưởng to lớn, ùn tắc giao thông, ô nhiễm môi trường, tiêu hao năng lượng, an toàn đường bộ... đã trở thành chủ đề được thảo luận rộng rãi."
+          }
+        ]
+      },
+      {
+        id: 26,
+        mode: "问题对策 · Phân tích & Đề xuất giải pháp",
+        titleCn: "旅游过度开发对景点的影响",
+        titleVi: "Ảnh hưởng của việc khai thác du lịch quá mức đối với danh lam thắng cảnh",
+        focus: "分析问题并提出解决办法 (Phân tích vấn đề và đề xuất giải pháp)",
+        outline: "提出问题（游客成倍增长给景点带来巨大压力） → 具体分析旅游景点受到的破坏（以西斯廷教堂和万里长城为例） → 提出保护旅游景点的具体措施 → 结论",
+        paragraphs: [
+          {
+            cn: "随着旅游事业的不断发展，世界各地的游客正在成倍增长，大批游客给旅游景点造成了巨大的环境压力。例如，中国的万里长城和意大利的西斯廷大教堂（Sistine Chapel），由于大量游客的参观，造成了环境污染和景点保护困难等许多问题。",
+            vi: "Cùng với sự phát triển không ngừng của ngành du lịch, du khách khắp nơi trên thế giới đang tăng lên gấp bội, lượng lớn du khách đã gây ra áp lực môi trường khổng lồ cho các điểm du lịch. Ví dụ như Vạn Lý Trường Thành của Trung Quốc và Nhà thờ Sistine của Ý, do lượng lớn du khách đến tham quan đã gây ra nhiều vấn đề như ô nhiễm môi trường và khó khăn trong việc bảo tồn điểm du lịch."
+          },
+          {
+            cn: "旅游景点受到破坏的因素很多。例如，由于游客的呼吸加大了西斯廷大教堂里空气的湿度，使得教堂里的壁画不同程度地受到损坏。此外，大批游客进出，对教堂的台阶、地面等也造成了很大的破坏。户外旅游景点的破坏也相当严重。以中国的万里长城为例，有的游客不喜欢走路爬长城，而是喜欢从别的没有路的地方爬上去，这种行为大大破坏了长城周围植物的生长；有的游客喜欢在长城的城墙上写上“不到长城非好汉”等文字，来证明自己来过；还有的游客随便扔垃圾，对长城的自然环境和景色造成了严重的破坏。",
+            vi: "Có rất nhiều yếu tố khiến danh lam thắng cảnh bị hủy hoại. Ví dụ, do hơi thở của du khách làm tăng độ ẩm không khí trong Nhà thờ Sistine, khiến các bức bích họa trong nhà thờ bị hư hại ở các mức độ khác nhau. Ngoài ra, lượng lớn du khách ra vào cũng gây phá hoại rất lớn đối với bậc thềm, mặt sàn của nhà thờ. Sự phá hoại ở các điểm du lịch ngoài trời cũng khá nghiêm trọng. Lấy Vạn Lý Trường Thành của Trung Quốc làm ví dụ, có du khách không thích đi theo lối mòn leo Trường Thành mà thích trèo lên từ những chỗ không có đường, hành vi này phá hoại nghiêm trọng sự sinh trưởng của thực vật quanh Trường Thành; có du khách thích viết lên tường thành những dòng chữ như “Bất đáo Trường Thành phi hảo hán” để chứng minh mình đã từng đến; lại có du khách vứt rác bừa bãi, gây tổn hại nghiêm trọng cho môi trường tự nhiên và cảnh sắc của Trường Thành."
+          },
+          {
+            cn: "那么，保护旅游景点有没有好的措施呢？有人曾建议关闭旅游景点，但我觉得这不是好的建议。一个美丽和充满艺术氛围的景点，如果不让人们去看，还有什么价值呢？其实，解决旅游开发对景点的破坏问题还有其他一些比较有效的办法。例如，可以限制旅游者的数量，游客少了，景点受破坏的程度就会大大降低。其次，可以制定严格的管理办法，规定哪些地方可以参观、哪些地方不能参观，参观时游客能做什么、不能做什么，等等。以万里长城和西斯廷教堂为例，可以规定游客必须通过已有的道路爬长城，游客观看壁画时必须戴上口罩。另外，还可以根据旅游季节的不同采取不同的票价，在旅游的旺季尽量提高门票的价格。",
+            vi: "Vậy thì bảo vệ điểm du lịch có biện pháp nào tốt không? Có người từng đề nghị đóng cửa điểm du lịch, nhưng tôi thấy đây không phải là gợi ý hay. Một danh thắng xinh đẹp và tràn đầy bầu không khí nghệ thuật, nếu không cho mọi người đến xem thì còn giá trị gì nữa chứ? Thực ra, giải quyết vấn đề khai thác du lịch làm hư hại danh thắng còn có một số cách khác tương đối hiệu quả. Ví dụ, có thể hạn chế số lượng khách du lịch, du khách ít đi thì mức độ bị hư hại của điểm du lịch sẽ giảm đi đáng kể. Thứ hai, có thể đề ra biện pháp quản lý nghiêm ngặt, quy định nơi nào được tham quan, nơi nào không được tham quan, khi tham quan du khách được làm gì, không được làm gì... Lấy Vạn Lý Trường Thành và Nhà thờ Sistine làm ví dụ, có thể quy định du khách bắt buộc phải leo Trường Thành theo con đường có sẵn, du khách khi xem bích họa bắt buộc phải đeo khẩu trang. Ngoài ra, còn có thể áp dụng giá vé khác nhau tùy theo mùa du lịch, vào mùa cao điểm du lịch cố gắng nâng cao giá vé vào cửa."
+          },
+          {
+            cn: "总之，如果我们不积极采取有效的保护措施，这些漂亮的景点迟早有一天会从我们的眼前消失，我们也将会最终失去这些宝贵的财产。",
+            vi: "Tóm lại, nếu chúng ta không tích cực áp dụng các biện pháp bảo vệ hữu hiệu, những danh thắng xinh đẹp này sớm muộn gì cũng có một ngày biến mất khỏi mắt chúng ta, và cuối cùng chúng ta cũng sẽ đánh mất những tài sản quý báu này."
+          }
+        ],
+        vocab: [
+          { word: "过度", pinyin: "guòdù", pos: "adj./adv.", hv: "quá độ", vi: "quá mức", level: "HSK 6" },
+          { word: "开发", pinyin: "kāifā", pos: "v.", hv: "khai phát", vi: "khai thác, phát triển", level: "HSK 5" },
+          { word: "成倍", pinyin: "chéngbèi", pos: "adv.", hv: "thành bội", vi: "gấp bội", level: "Ngoài cấp" },
+          { word: "壁画", pinyin: "bìhuà", pos: "n.", hv: "bích họa", vi: "tranh tường, bích họa", level: "Ngoài cấp" },
+          { word: "湿度", pinyin: "shīdù", pos: "n.", hv: "thấp độ", vi: "độ ẩm", level: "HSK 6" },
+          { word: "损坏", pinyin: "sǔnhuài", pos: "v.", hv: "tổn hoại", vi: "làm hư hại, hư hỏng", level: "HSK 6" },
+          { word: "台阶", pinyin: "táijiē", pos: "n.", hv: "đài giai", vi: "bậc thang, bậc thềm", level: "HSK 5" },
+          { word: "行为", pinyin: "xíngwéi", pos: "n.", hv: "hành vi", vi: "hành vi", level: "HSK 5" },
+          { word: "证明", pinyin: "zhèngmíng", pos: "v./n.", hv: "chứng minh", vi: "chứng minh", level: "HSK 4" },
+          { word: "措施", pinyin: "cuòshī", pos: "n.", hv: "thố thi", vi: "biện pháp", level: "HSK 5" },
+          { word: "氛围", pinyin: "fēnwéi", pos: "n.", hv: "phân vi", vi: "bầu không khí", level: "HSK 6" },
+          { word: "价值", pinyin: "jiàzhí", pos: "n.", hv: "giá trị", vi: "giá trị", level: "HSK 5" },
+          { word: "制定", pinyin: "zhìdìng", pos: "v.", hv: "chế định", vi: "đề ra, xây dựng (quy định)", level: "HSK 5" },
+          { word: "口罩", pinyin: "kǒuzhào", pos: "n.", hv: "khẩu tráo", vi: "khẩu trang", level: "HSK 6" },
+          { word: "旺季", pinyin: "wàngjì", pos: "n.", hv: "vượng quý", vi: "mùa cao điểm", level: "Ngoài cấp" },
+          { word: "迟早", pinyin: "chízǎo", pos: "adv.", hv: "trì tảo", vi: "sớm muộn gì", level: "HSK 6" },
+          { word: "最终", pinyin: "zuìzhōng", pos: "adv.", hv: "tối chung", vi: "cuối cùng", level: "HSK 5" },
+          { word: "财产", pinyin: "cáichǎn", pos: "n.", hv: "tài sản", vi: "tài sản", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "以……为例", desc: "Đưa ra ví dụ điển hình để làm rõ luận điểm (lấy... làm ví dụ).", exZh: "以中国的万里长城为例，有的游客不喜欢走路爬长城。", exVi: "Lấy Vạn Lý Trường Thành của Trung Quốc làm ví dụ, có du khách không thích đi theo lối mòn." },
+          { pattern: "还……呢", desc: "Câu hỏi tu từ nhấn mạnh ý phản bác (còn... gì nữa chứ).", exZh: "一个美丽和充满艺术氛围的景点，如果不让人们去看，还有什么价值呢？", exVi: "Một danh thắng đẹp và tràn đầy bầu không khí nghệ thuật, nếu không cho mọi người đến xem thì còn giá trị gì nữa chứ?" },
+          { pattern: "另外", desc: "Liên từ bổ sung thêm một phương diện hoặc giải pháp khác (ngoài ra).", exZh: "另外，还可以根据旅游季节的不同采取不同的票价。", exVi: "Ngoài ra, còn có thể áp dụng giá vé khác nhau tùy theo mùa du lịch." },
+          { pattern: "尽量", desc: "Phó từ biểu thị nỗ lực đạt tới mức cao nhất trong phạm vi cho phép.", exZh: "在旅游的旺季尽量提高门票的价格。", exVi: "Vào mùa cao điểm du lịch cố gắng nâng cao giá vé vào cửa." },
+          { pattern: "迟早", desc: "Phó từ biểu thị sự việc chắc chắn sẽ xảy ra trong tương lai (sớm muộn gì).", exZh: "这些漂亮的景点迟早有一天会从我们的眼前消失。", exVi: "Những danh thắng xinh đẹp này sớm muộn gì cũng có một ngày biến mất khỏi mắt chúng ta." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 意大利西斯廷大教堂里的壁画为什么受到损坏？",
+            options: ["A. 游客在墙上写字", "B. 游客的呼吸加大了教堂里空气的湿度", "C. 游客随便扔垃圾", "D. 教堂长期关闭没有维修"],
+            answer: 1,
+            explanation: "Đoạn 2: “由于游客的呼吸加大了西斯廷大教堂里空气的湿度，使得教堂里的壁画不同程度地受到损坏。”"
+          },
+          {
+            type: "mcq",
+            question: "2. 作者同意关闭旅游景点来保护它们吗？",
+            options: ["A. 同意，因为只有关闭才能保护", "B. 不同意，因为不让人们去看就没有价值了", "C. 同意，但只在旺季关闭", "D. 文章没有提到"],
+            answer: 1,
+            explanation: "Đoạn 3: “我觉得这不是好的建议。一个美丽和充满艺术氛围的景点，如果不让人们去看，还有什么价值呢？”"
+          },
+          {
+            type: "written",
+            question: "3. 写作实践改写：用“还……呢”、“尽量”和“迟早”改写保护景点的紧迫性。",
+            answerCn: "如果不及时保护这些旅游景点，我们迟早有一天会彻底失去它们，到那时，游客们还有什么可以看的呢？因此，政府部门应该尽量快点儿制定一些措施，来保护这些景点。",
+            answerVi: "Nếu không kịp thời bảo vệ những điểm du lịch này, chúng ta sớm muộn gì cũng có một ngày mất đi chúng hoàn toàn, đến lúc đó du khách còn gì để xem nữa chứ? Vì vậy, các cơ quan chính phủ nên cố gắng đề ra một số biện pháp thật sớm để bảo vệ các danh thắng này."
+          }
+        ]
+      },
+      {
+        id: 27,
+        mode: "读后感悟 · Viết cảm nghĩ đọc sách",
+        titleCn: "《慢性的发现》读后感",
+        titleVi: "Cảm nghĩ sau khi đọc tác phẩm “Sự phát hiện của sự chậm rãi”",
+        focus: "写读后感或观后感 (Viết cảm nghĩ sau khi đọc/xem)",
+        outline: "“我”喜欢《慢性的发现》 → 介绍小说主人公富兰克林的特点 → 评价富兰克林“慢”的优点 → “我”和小说中的水手有共同点 → 通过对比说明“慢性子”的好处与“急性子”的缺点 → 生活不总是越快越好",
+        paragraphs: [
+          {
+            cn: "我常常想到德国作家 Sten Nadolny 的小说——《慢性的发现》。这部小说出版于 1983 年，讲的是一个慢性子水手成为探险家的故事。",
+            vi: "Tôi thường nghĩ tới cuốn tiểu thuyết của nhà văn Đức Sten Nadolny — “Sự phát hiện của sự chậm rãi”. Cuốn tiểu thuyết này xuất bản năm 1983, kể về câu chuyện một thủy thủ tính tình chậm chạp trở thành nhà thám hiểm."
+          },
+          {
+            cn: "小说里的水手叫约翰·富兰克林，他做什么都非常慢，说得慢、想得慢、做得慢。比如他小时候不会跟别的孩子打球，因为他太慢，接不住球。为了弥补他的慢性，他常常熟记常用的字词和句子，这种方法可以帮他跟别人流利地聊天儿、回答问题。",
+            vi: "Chàng thủy thủ trong tiểu thuyết tên là John Franklin, anh làm việc gì cũng vô cùng chậm, nói chậm, nghĩ chậm, làm chậm. Ví dụ hồi nhỏ anh không biết chơi bóng cùng các bạn khác, vì anh quá chậm, không đỡ được bóng. Để bù đắp tính chậm chạp của mình, anh thường học thuộc lòng các từ ngữ và câu nói thường dùng, phương pháp này có thể giúp anh trò chuyện, trả lời câu hỏi trôi chảy với người khác."
+          },
+          {
+            cn: "总之，富兰克林好像处处不适应节奏越来越快的现代社会，也可以说他是我们这个快节奏社会的反面人物。虽然他常常慢得被大家嘲笑，但他的这个缺点同时也是他的优点。只要他学过的，他永远都不会忘记。正因为他慢，他才能看得见一般人看不到的东西，发现别人不注意的事物的本质。缓慢不但给了他细心和毅力，更成为他探险过程中解决困难的关键。",
+            vi: "Tóm lại, Franklin dường như chỗ nào cũng không thích nghi với xã hội hiện đại có nhịp điệu ngày càng nhanh, cũng có thể nói anh là nhân vật phản diện của xã hội nhịp sống nhanh này của chúng ta. Tuy anh thường chậm tới mức bị mọi người chế giễu, nhưng khuyết điểm này của anh đồng thời cũng là ưu điểm của anh. Chỉ cần là thứ anh đã học qua, anh vĩnh viễn không bao giờ quên. Chính vì anh chậm, anh mới có thể nhìn thấy những thứ người bình thường không thấy được, phát hiện ra bản chất sự vật mà người khác không chú ý. Sự chậm rãi không những mang lại cho anh sự tỉ mỉ và nghị lực, mà còn trở thành chìa khóa giải quyết khó khăn trong quá trình thám hiểm của anh."
+          },
+          {
+            cn: "这本小说的节奏也非常慢，一般人可能会读得难受。不过我却觉得有意思，也很喜欢那个水手，大概因为我也是个慢性子吧。",
+            vi: "Nhịp điệu của cuốn tiểu thuyết này cũng vô cùng chậm, người bình thường có thể sẽ đọc thấy khó chịu. Nhưng tôi lại thấy thú vị, cũng rất thích chàng thủy thủ đó, có lẽ vì tôi cũng là một người tính chậm chạp chăng."
+          },
+          {
+            cn: "小时候妈妈常常骂我动作慢，朋友们常常来信说很想念我的缓慢，在北京新认识的朋友也常常谈论我的慢性子。但慢性子好像是我的天性，我怎么努力都改变不了。我喜欢用自己的眼睛去慢慢看这个世界，用自己的脚步慢慢走遍这个世界。",
+            vi: "Hồi nhỏ mẹ thường mắng tôi động tác chậm chạp, bạn bè thường viết thư nói rất nhớ sự chậm rãi của tôi, bạn bè mới quen ở Bắc Kinh cũng thường bàn tán về tính chậm chạp của tôi. Nhưng tính chậm dường như là bản tính tự nhiên của tôi, tôi cố gắng thế nào cũng không thay đổi được. Tôi thích dùng đôi mắt của mình để từ từ ngắm nhìn thế giới này, dùng bước chân của mình từ từ đi khắp thế giới này."
+          },
+          {
+            cn: "其实，慢性子有什么不好呢？季文子“三思而后行”，做事情之前仔细思考一下再作决定，就会大大减少犯错误的机会。和慢性子相比，那些急性子的人看起来反应很快、行动迅速，但这种“快”在很多时候是以错误为代价的。“龟兔赛跑”的故事中，兔子可以说是个急性子，但最后却输掉了比赛。人生是一条很长的路，得慢慢来。很多时候，不是越快越好。",
+            vi: "Thực ra, tính chậm có gì không tốt chứ? Quý Văn Tử nói “tam tư nhi hậu hành” (suy nghĩ kỹ rồi mới làm), trước khi làm việc suy nghĩ cẩn thận một chút rồi mới quyết định thì sẽ giảm đáng kể cơ hội phạm sai lầm. So với người tính chậm, những người nóng vội trông có vẻ phản ứng rất nhanh, hành động mau lẹ, nhưng cái “nhanh” này trong nhiều trường hợp phải trả giá bằng sai lầm. Trong câu chuyện “Rùa và Thỏ chạy đua”, Thỏ có thể nói là một kẻ nóng vội, nhưng cuối cùng lại thua cuộc. Đời người là một con đường rất dài, phải từ từ mà đi. Nhiều lúc, không phải cứ càng nhanh càng tốt."
+          }
+        ],
+        vocab: [
+          { word: "出版", pinyin: "chūbǎn", pos: "v.", hv: "xuất bản", vi: "xuất bản", level: "HSK 5" },
+          { word: "探险家", pinyin: "tànxiǎnjiā", pos: "n.", hv: "thám hiểm gia", vi: "nhà thám hiểm", level: "HSK 6" },
+          { word: "弥补", pinyin: "míbǔ", pos: "v.", hv: "di bổ", vi: "bù đắp", level: "HSK 6" },
+          { word: "流利", pinyin: "liúlì", pos: "adj.", hv: "lưu lợi", vi: "lưu loát, trôi chảy", level: "HSK 4" },
+          { word: "适应", pinyin: "shìyìng", pos: "v.", hv: "thích ứng", vi: "thích nghi, thích ứng", level: "HSK 4" },
+          { word: "节奏", pinyin: "jiézòu", pos: "n.", hv: "tiết tấu", vi: "nhịp điệu, tiết tấu", level: "HSK 6" },
+          { word: "反面", pinyin: "fǎnmiàn", pos: "n.", hv: "phản diện", vi: "mặt trái, phản diện", level: "HSK 6" },
+          { word: "嘲笑", pinyin: "cháoxiào", pos: "v.", hv: "trào tiếu", vi: "chế giễu, cười nhạo", level: "HSK 5" },
+          { word: "本质", pinyin: "běnzhì", pos: "n.", hv: "bản chất", vi: "bản chất", level: "HSK 5" },
+          { word: "缓慢", pinyin: "huǎnmàn", pos: "adj.", hv: "hoãn mạn", vi: "chậm chạp, từ từ", level: "HSK 6" },
+          { word: "毅力", pinyin: "yìlì", pos: "n.", hv: "nghị lực", vi: "nghị lực, ý chí", level: "HSK 6" },
+          { word: "天性", pinyin: "tiānxìng", pos: "n.", hv: "thiên tính", vi: "bản tính tự nhiên", level: "Ngoài cấp" },
+          { word: "三思而后行", pinyin: "sān sī ér hòu xíng", pos: "idm.", hv: "tam tư nhi hậu hành", vi: "suy nghĩ kỹ rồi mới làm", level: "Ngoài cấp" },
+          { word: "迅速", pinyin: "xùnsù", pos: "adj.", hv: "tấn tốc", vi: "nhanh chóng", level: "HSK 5" },
+          { word: "代价", pinyin: "dàijià", pos: "n.", hv: "đại giá", vi: "cái giá (phải trả)", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "v. + 于", desc: "Giới từ văn viết chỉ thời gian hoặc địa điểm xảy ra hành động.", exZh: "这部小说出版于 1983 年。", exVi: "Cuốn tiểu thuyết này được xuất bản vào năm 1983." },
+          { pattern: "比如", desc: "Dùng để nêu ví dụ minh họa cụ thể (ví dụ như).", exZh: "比如他小时候不会跟别的孩子打球，因为他太慢，接不住球。", exVi: "Ví dụ hồi nhỏ cậu ấy không biết chơi bóng với các bạn khác, vì cậu ấy quá chậm, không đỡ được bóng." },
+          { pattern: "大概", desc: "Phó từ biểu thị sự suy đoán có căn cứ (có lẽ, đại khái).", exZh: "我很喜欢那个水手，大概因为我也是个慢性子吧。", exVi: "Tôi rất thích thủy thủ đó, có lẽ vì tôi cũng là một người tính chậm chạp." },
+          { pattern: "pron. (nghi vấn) + v. (+ S) + 都……", desc: "Biểu thị trong bất kỳ điều kiện hay cách thức nào kết quả cũng không đổi.", exZh: "慢性子好像是我的天性，我怎么努力都改变不了。", exVi: "Tính chậm chạp dường như là bản tính của tôi, tôi cố gắng thế nào cũng không thay đổi được." },
+          { pattern: "以……为代价", desc: "Biểu thị phải hy sinh, trả giá bằng thứ gì đó để đạt được điều khác.", exZh: "这种“快”在很多时候是以错误为代价的。", exVi: "Sự “nhanh” này trong nhiều trường hợp phải trả giá bằng sai lầm." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 富兰克林用什么办法来弥补他的慢性？",
+            options: ["A. 每天练习打球", "B. 常常熟记常用的字词和句子", "C. 尽量少和别人说话", "D. 加快走路的速度"],
+            answer: 1,
+            explanation: "Đoạn 2: “为了弥补他的慢性，他常常熟记常用的字词和句子，这种方法可以帮他跟别人流利地聊天儿、回答问题。”"
+          },
+          {
+            type: "tf",
+            question: "2. 判断正误：作者认为急性子的人虽然反应快，但很多时候是以错误为代价的。",
+            answer: true,
+            explanation: "Đúng (√). Đoạn 6: “那些急性子的人看起来反应很快、行动迅速，但这种‘快’在很多时候是以错误为代价的。”"
+          },
+          {
+            type: "written",
+            question: "3. 写作实践改写：用“和……相比”改写“龟兔赛跑”的句子。",
+            answerCn: "“龟兔赛跑”的故事中，和乌龟相比，兔子虽然跑得很快，但因为太着急、太骄傲，最后却输掉了比赛。",
+            answerVi: "Trong câu chuyện 'Rùa và Thỏ chạy đua', so với Rùa, Thỏ tuy chạy rất nhanh nhưng vì quá vội vàng và kiêu ngạo nên cuối cùng lại thua cuộc."
+          }
+        ]
+      },
+      {
+        id: 28,
+        mode: "辩证论述 · Phân tích lợi và hại",
+        titleCn: "说说广告",
+        titleVi: "Bàn về quảng cáo",
+        focus: "分析问题的利和弊 (Phân tích mặt lợi và mặt hại)",
+        outline: "文章先说广告无处不在，然后从正反两个方面说明广告对我们的影响。广告对我们的正面影响有三个：提供丰富的商品信息、促进行业竞争、商品销售和经济发展、给人一种艺术的享受；广告的负面影响有两个例子：完全依靠广告购物可能买到不适合的商品、虚假广告和垃圾广告对孩子和学生造成不良影响。最后，作者说我们已经进入了广告文化时代。",
+        paragraphs: [
+          {
+            cn: "你在哪儿能看不见广告呢？答案是：没有这样的地方！因为我们周围处处都是广告的影子，电视、电影、报纸、杂志、网络、汽车、飞机、道路，甚至建筑上都充满了各种各样的广告。",
+            vi: "Bạn có thể không nhìn thấy quảng cáo ở đâu cơ chứ? Đáp án là: Không có nơi nào như vậy cả! Bởi vì xung quanh chúng ta đâu đâu cũng có bóng dáng của quảng cáo, tivi, điện ảnh, báo chí, tạp chí, mạng internet, ô tô, máy bay, đường sá, thậm chí trên các tòa nhà cũng tràn ngập đủ loại quảng cáo."
+          },
+          {
+            cn: "广告首先给我们提供了丰富的商品信息，让我们足不出户就能了解这些商品。现代社会，商品非常丰富，我们没有时间也不可能去全面了解这些商品，我们只能依靠广告。拿购物来说，我们常常喜欢买名牌产品，因为我们常常接触名牌产品的广告，对名牌产品非常熟悉，这就是广告对我们产生的影响。",
+            vi: "Quảng cáo đầu tiên cung cấp cho chúng ta thông tin hàng hóa phong phú, giúp chúng ta không cần bước chân ra khỏi nhà cũng có thể hiểu về những sản phẩm này. Xã hội hiện đại, hàng hóa vô cùng phong phú, chúng ta không có thời gian cũng không thể đi tìm hiểu toàn diện tất cả hàng hóa, chúng ta chỉ có thể dựa vào quảng cáo. Lấy việc mua sắm mà nói, chúng ta thường thích mua sản phẩm hàng hiệu, bởi vì chúng ta thường xuyên tiếp xúc với quảng cáo của sản phẩm hàng hiệu, rất quen thuộc với sản phẩm hàng hiệu, đây chính là ảnh hưởng mà quảng cáo tạo ra đối với chúng ta."
+          },
+          {
+            cn: "广告还能促进行业竞争和商品销售，促进经济的发展。广告是提高产品竞争力和知名度不可缺少的武器。现在已经不是“酒香不怕巷子深”的时代，产品再好，如果不用广告宣传，也有可能在市场竞争中失败。广告能让更多的人了解商品，然后去购买这些商品，因此能促进经济的发展。",
+            vi: "Quảng cáo còn có thể thúc đẩy cạnh tranh ngành nghề và tiêu thụ hàng hóa, thúc đẩy sự phát triển của kinh tế. Quảng cáo là vũ khí không thể thiếu để nâng cao năng lực cạnh tranh và độ nổi tiếng của sản phẩm. Bây giờ đã không còn là thời đại “rượu ngon chẳng sợ hẻm sâu” nữa, sản phẩm có tốt đến mấy, nếu không dùng quảng cáo tuyên truyền thì cũng có khả năng thất bại trong cạnh tranh thị trường. Quảng cáo có thể giúp nhiều người biết đến hàng hóa hơn, sau đó đi mua những hàng hóa này, do đó có thể thúc đẩy kinh tế phát triển."
+          },
+          {
+            cn: "此外，好的广告还能给人一种艺术的享受。无论在地铁还是在公共汽车上，无论是看报纸还是看电视，我们都能发现一些精彩的广告设计，看到一些让人非常难忘的广告词。这些广告常常能给我们留下深刻的印象。",
+            vi: "Ngoài ra, quảng cáo hay còn có thể mang lại cho con người một sự hưởng thụ nghệ thuật. Bất kể ở trên tàu điện ngầm hay trên xe buýt, bất kể là đọc báo hay xem tivi, chúng ta đều có thể bắt gặp những thiết kế quảng cáo đặc sắc, nhìn thấy những câu khẩu hiệu quảng cáo khiến người ta rất khó quên. Những quảng cáo này thường để lại cho chúng ta ấn tượng sâu sắc."
+          },
+          {
+            cn: "当然，任何事物都有两面性，广告也会对我们产生一些负面影响。以购物为例，如果我们完全依靠广告去了解商品，而不去现场看这种商品、了解售后服务，有时可能是一种错误，因为那个商品买回来以后才发现并不是很适合我们。再如，有些广告内容不真实，有些广告可能会对小孩子和学生造成不好的影响，有时甚至会出现垃圾广告，这样的广告当然不会对人们产生正面影响。",
+            vi: "Đương nhiên, bất cứ sự vật nào cũng có tính hai mặt, quảng cáo cũng sẽ tạo ra một số ảnh hưởng tiêu cực đối với chúng ta. Lấy việc mua sắm làm ví dụ, nếu chúng ta hoàn toàn dựa vào quảng cáo để tìm hiểu hàng hóa, mà không đến tận nơi xem sản phẩm đó, tìm hiểu dịch vụ hậu mãi, đôi khi có thể là một sai lầm, bởi vì món hàng đó mua về rồi mới phát hiện không hề thích hợp với chúng ta. Ví dụ khác như, có những quảng cáo nội dung không chân thực, có những quảng cáo có thể gây ảnh hưởng không tốt cho trẻ nhỏ và học sinh, đôi khi thậm chí xuất hiện quảng cáo rác, những quảng cáo như vậy đương nhiên sẽ không tạo ra ảnh hưởng tích cực cho mọi người."
+          },
+          {
+            cn: "有人说，我们已经进入广告文化时代，不管你喜欢不喜欢、高兴不高兴，广告都已经无处不在，都已经成为左右我们生活的一部分。",
+            vi: "Có người nói, chúng ta đã bước vào thời đại văn hóa quảng cáo, cho dù bạn thích hay không thích, vui hay không vui, quảng cáo đều đã có mặt ở khắp mọi nơi, đều đã trở thành một phần chi phối cuộc sống của chúng ta."
+          }
+        ],
+        vocab: [
+          { word: "影子", pinyin: "yǐngzi", pos: "n.", hv: "ảnh tử", vi: "hình bóng, cái bóng", level: "HSK 5" },
+          { word: "杂志", pinyin: "zázhì", pos: "n.", hv: "tạp chí", vi: "tạp chí", level: "HSK 4" },
+          { word: "提供", pinyin: "tígōng", pos: "v.", hv: "đề cung", vi: "cung cấp", level: "HSK 4" },
+          { word: "商品", pinyin: "shāngpǐn", pos: "n.", hv: "thương phẩm", vi: "hàng hóa, sản phẩm", level: "HSK 5" },
+          { word: "足不出户", pinyin: "zú bù chū hù", pos: "idm.", hv: "túc bất xuất hộ", vi: "không cần bước chân ra khỏi nhà", level: "Ngoài cấp" },
+          { word: "名牌", pinyin: "míngpái", pos: "n.", hv: "danh bài", vi: "hàng hiệu, thương hiệu nổi tiếng", level: "HSK 5" },
+          { word: "促进", pinyin: "cùjìn", pos: "v.", hv: "xúc tiến", vi: "thúc đẩy", level: "HSK 5" },
+          { word: "销售", pinyin: "xiāoshòu", pos: "v./n.", hv: "tiêu thụ", vi: "tiêu thụ, bán hàng", level: "HSK 5" },
+          { word: "竞争力", pinyin: "jìngzhēnglì", pos: "n.", hv: "cạnh tranh lực", vi: "năng lực cạnh tranh", level: "HSK 5" },
+          { word: "知名度", pinyin: "zhīmíngdù", pos: "n.", hv: "tri danh độ", vi: "độ nổi tiếng", level: "HSK 6" },
+          { word: "武器", pinyin: "wǔqì", pos: "n.", hv: "vũ khí", vi: "vũ khí", level: "HSK 5" },
+          { word: "享受", pinyin: "xiǎngshòu", pos: "v./n.", hv: "hưởng thụ", vi: "tận hưởng, hưởng thụ", level: "HSK 5" },
+          { word: "设计", pinyin: "shèjì", pos: "v./n.", hv: "thiết kế", vi: "thiết kế", level: "HSK 5" },
+          { word: "两面性", pinyin: "liǎngmiànxìng", pos: "n.", hv: "lưỡng diện tính", vi: "tính hai mặt", level: "Ngoài cấp" },
+          { word: "负面", pinyin: "fùmiàn", pos: "adj./n.", hv: "phụ diện", vi: "tiêu cực, mặt trái", level: "HSK 6" },
+          { word: "现场", pinyin: "xiànchǎng", pos: "n.", hv: "hiện trường", vi: "tại chỗ, trực tiếp", level: "HSK 5" },
+          { word: "售后服务", pinyin: "shòuhòu fúwù", pos: "n.", hv: "thụ hậu phục vụ", vi: "dịch vụ hậu mãi (bảo hành)", level: "Ngoài cấp" },
+          { word: "正面", pinyin: "zhèngmiàn", pos: "adj./n.", hv: "chính diện", vi: "tích cực, mặt chính", level: "HSK 6" },
+          { word: "左右", pinyin: "zuǒyòu", pos: "v.", hv: "tả hữu", vi: "chi phối, ảnh hưởng", level: "HSK 5" }
+        ],
+        structures: [
+          { pattern: "拿……来说", desc: "Đưa ra ví dụ cụ thể để làm rõ luận điểm (lấy... mà nói).", exZh: "拿购物来说，我们常常喜欢买名牌产品。", exVi: "Lấy việc mua sắm mà nói, chúng ta thường thích mua sản phẩm hàng hiệu." },
+          { pattern: "再……，如果……，也……", desc: "Biểu thị giả thiết nhượng bộ (dù có... đến mấy, nếu... thì cũng...).", exZh: "产品再好，如果不用广告宣传，也有可能在市场竞争中失败。", exVi: "Sản phẩm có tốt đến mấy, nếu không dùng quảng cáo tuyên truyền thì cũng có khả năng thất bại trong cạnh tranh thị trường." },
+          { pattern: "无论……，都……", desc: "Biểu thị kết luận không thay đổi trong mọi điều kiện (bất kể..., đều...).", exZh: "无论在地铁还是在公共汽车上，我们都能发现一些精彩的广告设计。", exVi: "Bất kể ở trên tàu điện ngầm hay trên xe buýt, chúng ta đều có thể bắt gặp những thiết kế quảng cáo đặc sắc." },
+          { pattern: "再如", desc: "Dùng để nêu thêm ví dụ tiếp theo (ví dụ khác như).", exZh: "再如，有些广告内容不真实，有些广告可能会对小孩子和学生造成不好的影响。", exVi: "Ví dụ khác như, có những quảng cáo nội dung không chân thực, có thể gây ảnh hưởng không tốt cho trẻ nhỏ và học sinh." },
+          { pattern: "不管……，都……", desc: "Biểu thị trong mọi tình huống kết quả đều như vậy (cho dù..., đều...).", exZh: "不管你喜欢不喜欢、高兴不高兴，广告都已经无处不在。", exVi: "Cho dù bạn thích hay không thích, vui hay không vui, quảng cáo đều đã có mặt ở khắp mọi nơi." }
+        ],
+        exercises: [
+          {
+            type: "mcq",
+            question: "1. 广告对我们的正面影响有哪三个方面？",
+            options: ["A. 提供商品信息、促进经济发展、给人艺术享受", "B. 降低商品价格、减少垃圾广告、保护儿童", "C. 替代现场购物、取消售后服务、提高产品质量", "D. 减少电视节目、增加报纸销量、美化建筑"],
+            answer: 0,
+            explanation: "Đoạn 2–4: (1) 提供丰富的商品信息; (2) 促进行业竞争和商品销售，促进经济的发展; (3) 给人一种艺术的享受。"
+          },
+          {
+            type: "tf",
+            question: "2. 判断正误：作者认为产品只要质量好，就一定不会在市场竞争中失败。",
+            answer: false,
+            explanation: "Sai (×). Đoạn 3: “现在已经不是‘酒香不怕巷子深’的时代，产品再好，如果不用广告宣传，也有可能在市场竞争中失败。”"
+          },
+          {
+            type: "written",
+            question: "3. 写作实践分析：在“广告是提高产品竞争力和知名度不可缺少的武器。现在已经不是‘酒香不怕巷子深’的时代，产品再好，如果不用广告宣传，也有可能在市场竞争中失败。”中，什么地方可以加“但是”和“即使”？",
+            answerCn: "……不可缺少的武器。【但是，】现在已经不是“酒香不怕巷子深”的时代，【即使】产品再好，如果不用广告宣传，也有可能在市场竞争中失败。",
+            answerVi: "Thêm '但是，' trước '现在已经不是...' và thêm '即使' trước '产品再好' để nhấn mạnh quan hệ chuyển ngoặt và nhượng bộ."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'fzhn_writing2_full_v2';
+    let appState = {
+      currentLessonId: 16,
+      activeTab: 'reading', // 'reading' | 'text_ex' | 'vocab' | 'grammar' | 'quiz'
+      learnedWords: [],
+      completedLessons: [],
+      highlightVocab: true,
+      textViewMode: 'bilingual', // 'bilingual' | 'ruby' | 'cn_vi' | 'cn_only'
+      hskLevelFilter: 'ALL',
+      quizMode: 'flashcard', // 'flashcard' | 'mcq'
+      quizScope: 'current',
+      exAnswers: {} // key: `${lessonId}_${exIdx}` -> selected index/bool
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) appState = { ...appState, ...JSON.parse(saved) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentLessonId: appState.currentLessonId,
+          learnedWords: appState.learnedWords,
+          completedLessons: appState.completedLessons,
+          highlightVocab: appState.highlightVocab,
+          textViewMode: appState.textViewMode,
+          exAnswers: appState.exAnswers
+        }));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    // =========================================================================
+    // PINYIN-PRO HELPER & CLIPBOARD & TTS
+    // =========================================================================
+    function getAutoPinyin(text) {
+      try {
+        if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+          return window.pinyinPro.pinyin(text, { toneType: 'symbol', type: 'string' });
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    function renderRubyHtml(text) {
+      try {
+        if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+          const chars = Array.from(text);
+          const pyArr = window.pinyinPro.pinyin(text, { toneType: 'symbol', type: 'array' });
+          return chars.map((ch, i) => {
+            if (/[\u4e00-\u9fa5]/.test(ch) && pyArr[i]) {
+              return `<ruby class="mx-0.5">${ch}<rt>${pyArr[i]}</rt></ruby>`;
+            }
+            return ch;
+          }).join('');
+        }
+      } catch (e) {}
+      return text;
+    }
+
+    function copyTextToClipboard(text, label = "nội dung") {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Đã sao chép ${label} vào bộ nhớ tạm!`, "📋");
+      } catch (err) {
+        showToast("Không thể sao chép tự động.", "⚠️");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function speakChinese(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Trình duyệt không hỗ trợ phát âm.", "⚠️");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = 0.94;
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang.includes('zh-CN') || v.lang.includes('zh'));
+      if (zhVoice) utter.voice = zhVoice;
+      window.speechSynthesis.speak(utter);
+      showToast(`Đang đọc: "${text.slice(0, 18)}${text.length > 18 ? '...' : ''}"`, "🔊");
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 2400);
+    }
+
+    // =========================================================================
+    // SIDEBAR & HEADER
+    // =========================================================================
+    function getCurrentLesson() {
+      return LESSONS_DATA.find(l => l.id === appState.currentLessonId) || LESSONS_DATA[0];
+    }
+
+    function updateHeaderStats() {
+      const totalVocab = LESSONS_DATA.reduce((sum, l) => sum + l.vocab.length, 0);
+      document.getElementById('headerVocabCount').textContent = appState.learnedWords.length;
+      document.getElementById('headerTotalVocab').textContent = totalVocab;
+      document.getElementById('headerLessonCount').textContent = appState.completedLessons.length;
+    }
+
+    function renderSidebar(filterText = "") {
+      const container = document.getElementById('lessonListContainer');
+      const query = filterText.trim().toLowerCase();
+      const filtered = LESSONS_DATA.filter(lesson => {
+        if (!query) return true;
+        return (
+          `bài ${lesson.id}`.includes(query) ||
+          lesson.titleCn.toLowerCase().includes(query) ||
+          lesson.titleVi.toLowerCase().includes(query) ||
+          lesson.focus.toLowerCase().includes(query) ||
+          lesson.vocab.some(v => v.word.includes(query) || v.pinyin.toLowerCase().includes(query) || v.hv.toLowerCase().includes(query) || v.vi.toLowerCase().includes(query)) ||
+          lesson.structures.some(s => s.pattern.toLowerCase().includes(query))
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-stone-400">Không tìm thấy bài học phù hợp.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(lesson => {
+        const isActive = lesson.id === appState.currentLessonId;
+        const isDone = appState.completedLessons.includes(lesson.id);
+        const learnedInLesson = lesson.vocab.filter(v => appState.learnedWords.includes(`${lesson.id}_${v.word}`)).length;
+        return `
+          <button onclick="selectLesson(${lesson.id})"
+            class="w-full text-left p-3 rounded-xl transition flex items-start gap-3 border ${
+              isActive ? 'bg-red-50/90 border-red-200 shadow-2xs' : 'bg-white border-transparent hover:bg-stone-50 hover:border-stone-200'
+            }">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+              isDone ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : isActive ? 'bg-seal text-white' : 'bg-stone-100 text-stone-600'
+            }">${isDone ? '✓' : lesson.id}</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-chinese font-bold text-sm truncate ${isActive ? 'text-seal' : 'text-stone-800'}">${lesson.titleCn}</div>
+              <div class="text-xs text-stone-500 truncate mt-0.5">${lesson.titleVi}</div>
+              <div class="flex items-center gap-2 mt-1.5 text-[11px] text-stone-400">
+                <span>${learnedInLesson}/${lesson.vocab.length} HSK4+</span>
+                <span>•</span>
+                <span>${lesson.structures.length} cấu trúc</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLessonHeader() {
+      const lesson = getCurrentLesson();
+      const isDone = appState.completedLessons.includes(lesson.id);
+      document.getElementById('lessonBadge').textContent = `第 ${lesson.id} 课 · Bài ${lesson.id}`;
+      document.getElementById('lessonModeBadge').textContent = lesson.mode;
+      document.getElementById('lessonFocusBadge').textContent = lesson.focus;
+      document.getElementById('lessonTitleCn').textContent = lesson.titleCn;
+      document.getElementById('lessonTitleVi').textContent = lesson.titleVi;
+      document.getElementById('tabVocabCount').textContent = lesson.vocab.length;
+      document.getElementById('tabGrammarCount').textContent = lesson.structures.length;
+
+      const completeBtn = document.getElementById('toggleCompleteBtn');
+      if (isDone) {
+        completeBtn.className = "self-start px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs sm:text-sm font-semibold transition flex items-center gap-2 shrink-0 hover:bg-emerald-100";
+        completeBtn.innerHTML = `<span>✅</span><span>Đã hoàn thành</span>`;
+      } else {
+        completeBtn.className = "self-start px-4 py-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-medium transition flex items-center gap-2 shrink-0 hover:bg-stone-100";
+        completeBtn.innerHTML = `<span>⬜</span><span>Đánh dấu hoàn thành</span>`;
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        if (tab === appState.activeTab) {
+          btn.className = "tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap bg-seal text-white shadow-xs";
+        } else {
+          btn.className = "tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-stone-600 hover:bg-stone-100";
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: BÀI ĐỌC (范文阅读 & 写作思路)
+    // =========================================================================
+    function formatPassageText(text, vocabList) {
+      if (!appState.highlightVocab) return text;
+      let formatted = text;
+      const sorted = [...vocabList].sort((a, b) => b.word.length - a.word.length);
+      sorted.forEach(item => {
+        const escaped = item.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(escaped, 'g');
+        formatted = formatted.replace(
+          regex,
+          `<span class="highlight-vocab" onclick="openWordModal('${item.word}')" title="${item.level} · ${item.pinyin} (${item.hv}): ${item.vi}">${item.word}</span>`
+        );
+      });
+      return formatted;
+    }
+
+    function renderReadingTab() {
+      const lesson = getCurrentLesson();
+      const fullEssay = lesson.paragraphs.map(p => p.cn).join(' ');
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+            <div class="text-xs sm:text-sm text-stone-600">
+              <span class="font-semibold text-seal">💡 Hướng dẫn:</span> Nhấn vào từ <strong>HSK 4+</strong> tô vàng để tra nhanh Hán Việt, nghĩa và nghe phát âm.
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="speakChinese(getCurrentLesson().paragraphs.map(p=>p.cn).join(' '))" class="px-3.5 py-1.5 rounded-xl bg-jade hover:bg-teal-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                <span>🔊</span><span>Nghe toàn bài</span>
+              </button>
+              <button onclick="window.speechSynthesis && window.speechSynthesis.cancel()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">
+                ⏹ Dừng
+              </button>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-stone-700 font-medium cursor-pointer select-none">
+                <input type="checkbox" ${appState.highlightVocab ? 'checked' : ''} onchange="toggleHighlightVocab(this.checked)" class="rounded text-seal w-4 h-4" />
+                <span>Tô sáng từ HSK 4+</span>
+              </label>
+            </div>
+          </div>
+
+          <article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-8 shadow-2xs">
+            <div class="border-b border-stone-100 pb-4 mb-6 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-seal bg-red-50 px-3 py-1 rounded-full border border-red-200">范文阅读 · Bài văn mẫu</span>
+              <h3 class="text-2xl sm:text-3xl font-bold font-chinese text-stone-900 mt-3">${lesson.titleCn}</h3>
+              <p class="text-sm text-stone-500 mt-1">${lesson.titleVi}</p>
+            </div>
+
+            <div class="space-y-5 font-chinese text-base sm:text-lg leading-8 text-stone-800">
+              ${lesson.paragraphs.map((p, idx) => `
+                <div class="group relative pl-0 sm:pl-9">
+                  <button onclick="speakChinese(getCurrentLesson().paragraphs[${idx}].cn)" title="Nghe đoạn ${idx + 1}"
+                    class="hidden sm:flex absolute left-0 top-1.5 w-7 h-7 rounded-full bg-stone-100 text-stone-500 hover:bg-red-100 hover:text-seal items-center justify-center text-xs transition opacity-70 group-hover:opacity-100">
+                    🔊
+                  </button>
+                  <p class="indent-8">${formatPassageText(p.cn, lesson.vocab)}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-8 bg-amber-50/80 border border-amber-200 rounded-2xl p-5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">🧭 Mạch viết bài mẫu (写作思路)</h4>
+              <p class="font-chinese text-sm sm:text-base text-stone-800 font-medium leading-relaxed">${lesson.outline}</p>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: TEXT · PINYIN · DỊCH & BÀI TẬP (Tích hợp pinyin-pro)
+    // =========================================================================
+    function handleCopyEssay(mode) {
+      const lesson = getCurrentLesson();
+      let output = `${lesson.titleCn} (${lesson.titleVi})\n\n`;
+      if (mode === 'cn') {
+        output += lesson.paragraphs.map(p => p.cn).join('\n\n');
+        copyTextToClipboard(output, "Text chữ Hán thuần");
+      } else if (mode === 'cn_py') {
+        output += lesson.paragraphs.map(p => `${p.cn}\n${getAutoPinyin(p.cn)}`).join('\n\n');
+        copyTextToClipboard(output, "Chữ Hán + Pinyin");
+      } else {
+        output += lesson.paragraphs.map(p => `${p.cn}\n${getAutoPinyin(p.cn)}\nDịch: ${p.vi}`).join('\n\n');
+        copyTextToClipboard(output, "Song ngữ đầy đủ (Hán + Pinyin + Dịch)");
+      }
+    }
+
+    function renderTextAndExerciseTab() {
+      const lesson = getCurrentLesson();
+      const modes = [
+        { id: 'bilingual', label: 'Song ngữ (Hán + Pinyin + Dịch)' },
+        { id: 'ruby', label: 'Hán + Pinyin Ruby (trên đầu chữ)' },
+        { id: 'cn_vi', label: 'Hán + Dịch Việt' },
+        { id: 'cn_only', label: 'Chỉ Text (Chữ Hán thuần)' }
+      ];
+
+      return `
+        <div class="space-y-8">
+          <!-- Section A: Text · Pinyin · Dịch -->
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-2xs space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+              <div>
+                <h3 class="font-bold text-lg text-stone-900">Chuyển đổi Text · Pinyin tự động · Dịch nghĩa</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Tích hợp thư viện <code class="bg-stone-100 px-1 rounded">pinyin-pro</code> tạo Pinyin chuẩn xác từng câu và sao chép nhanh</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="handleCopyEssay('cn')" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition">📋 Copy Text</button>
+                <button onclick="handleCopyEssay('cn_py')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-jade border border-teal-200 text-xs font-semibold transition">📋 Copy Hán + Pinyin</button>
+                <button onclick="handleCopyEssay('bilingual')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-seal border border-red-200 text-xs font-semibold transition">📋 Copy Song ngữ</button>
+              </div>
+            </div>
+
+            <!-- 4 Display Mode Pills -->
+            <div class="flex flex-wrap gap-2">
+              ${modes.map(m => `
+                <button onclick="appState.textViewMode='${m.id}'; saveState(); renderCurrentTab();"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                    appState.textViewMode === m.id
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                  }">
+                  ${m.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Paragraphs Rendered by Mode -->
+            <div class="space-y-4">
+              ${lesson.paragraphs.map((p, idx) => {
+                const py = getAutoPinyin(p.cn);
+                let innerHtml = '';
+                if (appState.textViewMode === 'bilingual') {
+                  innerHtml = `
+                    <p class="font-chinese text-base sm:text-lg font-medium text-stone-900 leading-relaxed">${p.cn}</p>
+                    <p class="text-xs sm:text-sm text-jade font-medium mt-1.5 leading-relaxed">${py}</p>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-2 pt-2 border-t border-stone-200/70 italic">${p.vi}</p>
+                  `;
+                } else if (appState.textViewMode === 'ruby') {
+                  innerHtml = `
+                    <div class="font-chinese text-lg sm:text-xl text-stone-900 leading-[2.6rem]">${renderRubyHtml(p.cn)}</div>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-2 pt-2 border-t border-stone-200/70 italic">${p.vi}</p>
+                  `;
+                } else if (appState.textViewMode === 'cn_vi') {
+                  innerHtml = `
+                    <p class="font-chinese text-base sm:text-lg font-medium text-stone-900 leading-relaxed">${p.cn}</p>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-2 pt-2 border-t border-stone-200/70">${p.vi}</p>
+                  `;
+                } else {
+                  innerHtml = `
+                    <p class="font-chinese text-base sm:text-lg text-stone-900 leading-relaxed indent-8">${p.cn}</p>
+                  `;
+                }
+
+                return `
+                  <div class="p-4 rounded-2xl bg-stone-50/80 border border-stone-200/80 relative group">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-bold text-stone-400">ĐOẠN ${idx + 1}</span>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="speakChinese(getCurrentLesson().paragraphs[${idx}].cn)" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs text-stone-600 hover:text-seal transition">🔊 Nghe</button>
+                        <button onclick="copyTextToClipboard(getCurrentLesson().paragraphs[${idx}].cn, 'đoạn ${idx + 1}')" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs text-stone-600 hover:text-jade transition">📋 Copy</button>
+                      </div>
+                    </div>
+                    ${innerHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Section B: Bài tập đọc hiểu & Thực hành viết -->
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-2xs space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+              <div>
+                <h3 class="font-bold text-lg text-seal">✍️ Bài tập Đọc hiểu & Thực hành viết (范文分析 & 写作实践)</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Chọn đáp án để chấm điểm tự động ngay lập tức và xem giải thích chi tiết</p>
+              </div>
+              <button onclick="resetLessonExercises()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">🔄 Làm lại bài tập</button>
+            </div>
+
+            <div class="space-y-4">
+              ${lesson.exercises.map((ex, exIdx) => {
+                const key = `${lesson.id}_${exIdx}`;
+                const userAns = appState.exAnswers[key];
+
+                if (ex.type === 'mcq') {
+                  const isAnswered = userAns !== undefined;
+                  return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                      <p class="font-chinese font-bold text-base text-stone-900 mb-3">${ex.question}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${ex.options.map((opt, optIdx) => {
+                          let cls = "bg-white border-stone-200 hover:border-red-300 text-stone-800";
+                          if (isAnswered) {
+                            if (optIdx === ex.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            else if (optIdx === userAns) cls = "bg-red-50 border-red-500 text-red-900";
+                            else cls = "bg-white border-stone-100 opacity-60";
+                          }
+                          return `
+                            <button onclick="answerExercise('${key}', ${optIdx})" class="text-left p-3 rounded-xl border-2 text-sm font-chinese transition ${cls}">
+                              ${opt}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                      ${isAnswered ? `
+                        <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                          <strong>${userAns === ex.answer ? '✅ Chính xác!' : '❌ Chưa chính xác.'}</strong> ${ex.explanation}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                } else if (ex.type === 'tf') {
+                  const isAnswered = userAns !== undefined;
+                  return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                      <p class="font-chinese font-bold text-base text-stone-900 mb-3">${ex.question}</p>
+                      <div class="flex gap-3">
+                        ${[true, false].map(val => {
+                          let cls = "bg-white border-stone-200 hover:border-red-300 text-stone-800";
+                          if (isAnswered) {
+                            if (val === ex.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            else if (val === userAns) cls = "bg-red-50 border-red-500 text-red-900";
+                            else cls = "bg-white border-stone-100 opacity-60";
+                          }
+                          return `
+                            <button onclick="answerExercise('${key}', ${val})" class="px-5 py-2.5 rounded-xl border-2 text-sm font-semibold transition ${cls}">
+                              ${val ? '√ Đúng (正确)' : '× Sai (错误)'}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                      ${isAnswered ? `
+                        <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                          <strong>${userAns === ex.answer ? '✅ Chính xác!' : '❌ Chưa chính xác.'}</strong> ${ex.explanation}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                } else {
+                  const ansBoxId = `written-ans-${lesson.id}-${exIdx}`;
+                  return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                      <div class="flex items-start justify-between gap-3">
+                        <p class="font-chinese font-bold text-base text-stone-900">${ex.question}</p>
+                        <button onclick="document.getElementById('${ansBoxId}').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-red-50 text-seal border border-red-200 text-xs font-semibold whitespace-nowrap">
+                          Ẩn / Hiện đáp án
+                        </button>
+                      </div>
+                      <div id="${ansBoxId}" class="mt-3 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <p class="font-chinese text-sm sm:text-base font-bold text-emerald-950">${ex.answerCn}</p>
+                          <button onclick="speakChinese(${JSON.stringify(ex.answerCn)})" class="text-xs bg-white px-2 py-1 rounded border border-emerald-200">🔊</button>
+                        </div>
+                        <p class="text-xs text-jade font-medium">${getAutoPinyin(ex.answerCn)}</p>
+                        <p class="text-xs sm:text-sm text-stone-700">${ex.answerVi}</p>
+                      </div>
+                    </div>
+                  `;
+                }
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: TỪ VỰNG HSK 4+
+    // =========================================================================
+    function getLevelBadgeStyle(level) {
+      if (level === 'HSK 4') return 'bg-sky-50 text-sky-700 border-sky-200';
+      if (level === 'HSK 5') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (level === 'HSK 6') return 'bg-red-50 text-seal border-red-200';
+      return 'bg-purple-50 text-purple-800 border-purple-200';
+    }
+
+    function renderVocabTab() {
+      const lesson = getCurrentLesson();
+      const levels = ['ALL', 'HSK 4', 'HSK 5', 'HSK 6', 'Ngoài cấp'];
+      const filteredVocab = lesson.vocab.filter(v => appState.hskLevelFilter === 'ALL' || v.level === appState.hskLevelFilter);
+      const learnedCount = lesson.vocab.filter(v => appState.learnedWords.includes(`${lesson.id}_${v.word}`)).length;
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+            <div>
+              <h3 class="font-bold text-stone-900">Từ vựng trình độ HSK 4 trở lên · Bài ${lesson.id} (${learnedCount}/${lesson.vocab.length} đã thuộc)</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Phân loại theo chuẩn HSK 4 – HSK 6 kèm âm Hán Việt, từ loại và phát âm chuẩn</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${levels.map(lvl => {
+                const count = lvl === 'ALL' ? lesson.vocab.length : lesson.vocab.filter(v => v.level === lvl).length;
+                const active = appState.hskLevelFilter === lvl;
+                return `
+                  <button onclick="appState.hskLevelFilter='${lvl}'; renderCurrentTab();"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                      active ? 'bg-seal text-white border-seal shadow-2xs' : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                    }">
+                    ${lvl === 'ALL' ? `Tất cả (${count})` : `${lvl} (${count})`}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 shadow-2xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-stone-100/80 text-stone-600 text-xs uppercase border-b border-stone-200">
+                    <th class="py-3.5 px-4">STT</th>
+                    <th class="py-3.5 px-4">Chữ Hán</th>
+                    <th class="py-3.5 px-4">Pinyin</th>
+                    <th class="py-3.5 px-4">Từ loại</th>
+                    <th class="py-3.5 px-4">Âm Hán Việt</th>
+                    <th class="py-3.5 px-4">Nghĩa tiếng Việt</th>
+                    <th class="py-3.5 px-4 text-center">Cấp độ</th>
+                    <th class="py-3.5 px-4 text-center">Ghi nhớ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100 text-sm">
+                  ${filteredVocab.length === 0 ? `
+                    <tr><td colspan="8" class="py-8 text-center text-stone-400">Không có từ vựng thuộc cấp độ này trong bài.</td></tr>
+                  ` : filteredVocab.map((item, idx) => {
+                    const key = `${lesson.id}_${item.word}`;
+                    const isLearned = appState.learnedWords.includes(key);
+                    return `
+                      <tr class="hover:bg-stone-50/80 transition ${isLearned ? 'bg-emerald-50/20' : ''}">
+                        <td class="py-3.5 px-4 text-xs font-bold text-stone-400">${idx + 1}</td>
+                        <td class="py-3.5 px-4">
+                          <div class="flex items-center gap-2">
+                            <span class="font-chinese font-bold text-lg text-stone-900">${item.word}</span>
+                            <button onclick="speakChinese('${item.word}')" class="p-1.5 rounded-lg bg-stone-100 hover:bg-red-50 text-stone-500 hover:text-seal text-xs">🔊</button>
+                          </div>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-jade">${item.pinyin}</td>
+                        <td class="py-3.5 px-4 text-xs font-medium text-stone-500">${item.pos}</td>
+                        <td class="py-3.5 px-4 font-semibold text-amber-800">${item.hv}</td>
+                        <td class="py-3.5 px-4 font-medium text-stone-800">${item.vi}</td>
+                        <td class="py-3.5 px-4 text-center">
+                          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getLevelBadgeStyle(item.level)}">${item.level}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                          <button onclick="toggleLearnedWord('${key}')" class="px-3 py-1 rounded-full text-xs font-semibold border transition ${
+                            isLearned ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100'
+                          }">
+                            ${isLearned ? '✓ Đã thuộc' : 'Chưa thuộc'}
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: CẤU TRÚC CÂU (重点词语或结构)
+    // =========================================================================
+    function renderGrammarTab() {
+      const lesson = getCurrentLesson();
+      return `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-2xs">
+            <h3 class="font-bold text-stone-900">重点词语或结构 · Cấu trúc câu và từ ngữ trọng điểm Bài ${lesson.id}</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Phân tích ngữ pháp, ví dụ có Pinyin tự động, dịch nghĩa tiếng Việt và phát âm chuẩn</p>
+          </div>
+
+          <div class="space-y-4">
+            ${lesson.structures.map((st, idx) => `
+              <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-red-100 text-seal font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                    <h4 class="text-lg sm:text-xl font-bold font-chinese text-seal">${st.pattern}</h4>
+                  </div>
+                  <button onclick="speakChinese(${JSON.stringify(st.exZh)})" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-700 hover:text-seal text-xs font-semibold transition">
+                    🔊 Nghe ví dụ
+                  </button>
+                </div>
+                <p class="text-sm text-stone-700 mt-2.5">${st.desc}</p>
+                <div class="mt-3 p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="font-chinese text-base text-stone-900 font-medium leading-relaxed">${st.exZh}</p>
+                  <p class="text-xs text-jade font-medium mt-1">${getAutoPinyin(st.exZh)}</p>
+                  <p class="text-xs sm:text-sm text-stone-600 mt-1">${st.exVi}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 5: FLASHCARD 3D & KIỂM TRA TỪ
+    // =========================================================================
+    let quizSession = {
+      cards: [],
+      currentIndex: 0,
+      isFlipped: false,
+      questions: [],
+      qIndex: 0,
+      score: 0,
+      answered: false,
+      selectedOption: null,
+      finished: false
+    };
+
+    function initQuizData() {
+      const pool = appState.quizScope === 'all'
+        ? LESSONS_DATA.flatMap(l => l.vocab.map(v => ({ ...v, lessonId: l.id })))
+        : getCurrentLesson().vocab.map(v => ({ ...v, lessonId: getCurrentLesson().id }));
+
+      quizSession.cards = [...pool].sort(() => Math.random() - 0.5);
+      quizSession.currentIndex = 0;
+      quizSession.isFlipped = false;
+
+      const allVocabPool = LESSONS_DATA.flatMap(l => l.vocab);
+      const selectedForQuiz = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+
+      quizSession.questions = selectedForQuiz.map((item, i) => {
+        const type = i % 2 === 0 ? 'cn_to_vi' : 'vi_to_cn';
+        const distractors = allVocabPool.filter(v => v.word !== item.word).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [...distractors, item].sort(() => Math.random() - 0.5).map(opt => ({
+          text: type === 'cn_to_vi' ? `${opt.vi} (HV: ${opt.hv})` : `${opt.word} · ${opt.pinyin}`,
+          isCorrect: opt.word === item.word
+        }));
+
+        return {
+          prompt: type === 'cn_to_vi' ? item.word : item.vi,
+          subPrompt: type === 'cn_to_vi'
+            ? `Chọn nghĩa tiếng Việt đúng (${item.level} · Bài ${item.lessonId})`
+            : `Chọn từ tiếng Trung tương ứng (${item.level} · Bài ${item.lessonId})`,
+          wordToSpeak: item.word,
+          options
+        };
+      });
+
+      quizSession.qIndex = 0;
+      quizSession.score = 0;
+      quizSession.answered = false;
+      quizSession.selectedOption = null;
+      quizSession.finished = false;
+    }
+
+    function renderQuizTab() {
+      if (quizSession.cards.length === 0) initQuizData();
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+            <div class="flex items-center gap-2">
+              <button onclick="appState.quizMode='flashcard'; renderCurrentTab();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                appState.quizMode === 'flashcard' ? 'bg-seal text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+              }">🗂 Thẻ ghi nhớ (Flashcard 3D)</button>
+              <button onclick="appState.quizMode='mcq'; renderCurrentTab();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                appState.quizMode === 'mcq' ? 'bg-seal text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+              }">✍️ Trắc nghiệm từ vựng</button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="text-stone-500">Phạm vi:</span>
+              <select onchange="appState.quizScope=this.value; initQuizData(); renderCurrentTab();" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-1.5 font-medium text-stone-700 focus:outline-none">
+                <option value="current" ${appState.quizScope === 'current' ? 'selected' : ''}>Bài hiện tại (Bài ${appState.currentLessonId})</option>
+                <option value="all" ${appState.quizScope === 'all' ? 'selected' : ''}>Toàn bộ giáo trình (Bài 16–28)</option>
+              </select>
+            </div>
+          </div>
+
+          ${appState.quizMode === 'flashcard' ? renderFlashcardView() : renderMcqView()}
+        </div>
+      `;
+    }
+
+    function renderFlashcardView() {
+      const card = quizSession.cards[quizSession.currentIndex];
+      if (!card) return '';
+      const key = `${card.lessonId}_${card.word}`;
+      const isLearned = appState.learnedWords.includes(key);
+
+      return `
+        <div class="max-w-xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-medium text-stone-500 mb-3 px-1">
+            <span>Thẻ ${quizSession.currentIndex + 1} / ${quizSession.cards.length} (Bài ${card.lessonId})</span>
+            <button onclick="quizSession.cards.sort(()=>Math.random()-0.5); quizSession.currentIndex=0; quizSession.isFlipped=false; renderCurrentTab(); showToast('Đã xáo trộn thẻ!', '🔀');" class="text-seal font-semibold hover:underline">
+              🔀 Xáo trộn thẻ
+            </button>
+          </div>
+
+          <div onclick="quizSession.isFlipped=!quizSession.isFlipped; renderCurrentTab();" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80">
+            <div class="relative w-full h-full transition-transform duration-500 transform-style-3d ${quizSession.isFlipped ? 'rotate-y-180' : ''}">
+              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-stone-200 shadow-sm p-8 flex flex-col items-center justify-center text-center">
+                <span class="px-3 py-1 rounded-full text-xs font-bold border mb-4 ${getLevelBadgeStyle(card.level)}">${card.level}</span>
+                <div class="text-4xl sm:text-5xl font-bold font-chinese text-stone-900 mb-4">${card.word}</div>
+                <button onclick="event.stopPropagation(); speakChinese('${card.word}')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-700 hover:text-seal text-sm font-medium transition">
+                  🔊 Nghe phát âm
+                </button>
+              </div>
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-3xl shadow-md p-8 flex flex-col items-center justify-center text-center">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-amber-300 text-sm font-semibold mb-2">${card.pinyin}</span>
+                <div class="text-2xl sm:text-3xl font-bold font-chinese mb-1">${card.word}</div>
+                <p class="text-xs text-stone-300 mb-3">${card.pos} · Âm Hán Việt: <strong class="text-amber-200">${card.hv}</strong></p>
+                <p class="text-lg sm:text-xl font-semibold text-emerald-300">${card.vi}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between gap-3">
+            <button onclick="quizSession.currentIndex=(quizSession.currentIndex-1+quizSession.cards.length)%quizSession.cards.length; quizSession.isFlipped=false; renderCurrentTab();" class="px-4 py-2.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-50 text-stone-700 text-sm font-medium">← Trước</button>
+            <button onclick="toggleLearnedWord('${key}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition ${
+              isLearned ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
+            }">${isLearned ? '✅ Đã thuộc' : '📌 Đánh dấu thuộc'}</button>
+            <button onclick="quizSession.currentIndex=(quizSession.currentIndex+1)%quizSession.cards.length; quizSession.isFlipped=false; renderCurrentTab();" class="px-4 py-2.5 rounded-xl bg-seal hover:bg-sealDark text-white text-sm font-medium">Sau →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMcqView() {
+      if (quizSession.finished) {
+        const total = quizSession.questions.length;
+        const percent = Math.round((quizSession.score / total) * 100);
+        return `
+          <div class="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center shadow-xs">
+            <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 text-3xl flex items-center justify-center mx-auto mb-4">🏆</div>
+            <h3 class="text-2xl font-bold text-stone-900">Hoàn thành bài kiểm tra!</h3>
+            <div class="my-6 p-5 rounded-2xl bg-stone-50 border border-stone-100">
+              <div class="text-4xl font-bold text-seal">${quizSession.score} / ${total}</div>
+              <div class="text-sm font-medium text-stone-600 mt-1">Tỷ lệ chính xác: ${percent}%</div>
+            </div>
+            <button onclick="initQuizData(); renderCurrentTab();" class="px-6 py-3 rounded-xl bg-seal hover:bg-sealDark text-white font-semibold text-sm">🔄 Làm đề mới</button>
+          </div>
+        `;
+      }
+
+      const q = quizSession.questions[quizSession.qIndex];
+      if (!q) return '';
+
+      return `
+        <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-400 mb-6">
+            <span>Câu hỏi ${quizSession.qIndex + 1} / ${quizSession.questions.length}</span>
+            <span class="text-jade">Điểm: ${quizSession.score}</span>
+          </div>
+
+          <div class="text-center mb-8">
+            <p class="text-xs text-stone-500 mb-2">${q.subPrompt}</p>
+            <div class="inline-flex items-center gap-3">
+              <h3 class="text-2xl sm:text-4xl font-bold font-chinese text-stone-900">${q.prompt}</h3>
+              <button onclick="speakChinese('${q.wordToSpeak}')" class="p-2 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-seal">🔊</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${q.options.map((opt, idx) => {
+              let btnStyle = "bg-stone-50 border-stone-200 text-stone-800 hover:bg-stone-100";
+              if (quizSession.answered) {
+                if (opt.isCorrect) btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                else if (quizSession.selectedOption === idx) btnStyle = "bg-red-50 border-red-500 text-red-900";
+                else btnStyle = "bg-stone-50 border-stone-200 text-stone-400 opacity-70";
+              }
+              return `
+                <button onclick="selectMcqOption(${idx})" ${quizSession.answered ? 'disabled' : ''}
+                  class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center justify-between ${btnStyle}">
+                  <span class="text-sm sm:text-base">${String.fromCharCode(65 + idx)}. ${opt.text}</span>
+                  ${quizSession.answered && opt.isCorrect ? '<span>✅</span>' : ''}
+                  ${quizSession.answered && quizSession.selectedOption === idx && !opt.isCorrect ? '<span>❌</span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${quizSession.answered ? `
+            <div class="mt-6 pt-4 border-t border-stone-100 flex justify-end">
+              <button onclick="nextMcqQuestion()" class="px-6 py-2.5 rounded-xl bg-seal hover:bg-sealDark text-white text-sm font-semibold">
+                ${quizSession.qIndex + 1 < quizSession.questions.length ? 'Câu tiếp theo →' : 'Xem kết quả'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS & INIT
+    // =========================================================================
+    function renderCurrentTab() {
+      const area = document.getElementById('tabContentArea');
+      if (appState.activeTab === 'reading') area.innerHTML = renderReadingTab();
+      else if (appState.activeTab === 'text_ex') area.innerHTML = renderTextAndExerciseTab();
+      else if (appState.activeTab === 'vocab') area.innerHTML = renderVocabTab();
+      else if (appState.activeTab === 'grammar') area.innerHTML = renderGrammarTab();
+      else if (appState.activeTab === 'quiz') area.innerHTML = renderQuizTab();
+    }
+
+    function selectLesson(id) {
+      appState.currentLessonId = id;
+      appState.hskLevelFilter = 'ALL';
+      quizSession.cards = [];
+      saveState();
+      renderSidebar(document.getElementById('lessonSearchInput').value);
+      renderLessonHeader();
+      renderCurrentTab();
+      document.getElementById('lessonSidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      if (tab === 'quiz' && quizSession.cards.length === 0) initQuizData();
+      renderLessonHeader();
+      renderCurrentTab();
+    }
+
+    function toggleHighlightVocab(checked) {
+      appState.highlightVocab = checked;
+      saveState();
+      renderCurrentTab();
+    }
+
+    function toggleLearnedWord(key) {
+      const idx = appState.learnedWords.indexOf(key);
+      if (idx > -1) {
+        appState.learnedWords.splice(idx, 1);
+        showToast("Đã bỏ đánh dấu từ vựng", "📌");
+      } else {
+        appState.learnedWords.push(key);
+        showToast("Đã lưu vào danh sách từ đã thuộc!", "✅");
+      }
+      saveState();
+      renderSidebar(document.getElementById('lessonSearchInput').value);
+      renderCurrentTab();
+    }
+
+    function answerExercise(key, val) {
+      appState.exAnswers[key] = val;
+      saveState();
+      renderCurrentTab();
+    }
+
+    function resetLessonExercises() {
+      const lesson = getCurrentLesson();
+      lesson.exercises.forEach((_, idx) => delete appState.exAnswers[`${lesson.id}_${idx}`]);
+      saveState();
+      renderCurrentTab();
+      showToast("Đã đặt lại bài tập của bài học!", "🔄");
+    }
+
+    function selectMcqOption(idx) {
+      if (quizSession.answered) return;
+      quizSession.answered = true;
+      quizSession.selectedOption = idx;
+      const q = quizSession.questions[quizSession.qIndex];
+      if (q.options[idx].isCorrect) {
+        quizSession.score += 1;
+        speakChinese(q.wordToSpeak);
+      }
+      renderCurrentTab();
+    }
+
+    function nextMcqQuestion() {
+      if (quizSession.qIndex + 1 < quizSession.questions.length) {
+        quizSession.qIndex += 1;
+        quizSession.answered = false;
+        quizSession.selectedOption = null;
+      } else {
+        quizSession.finished = true;
+      }
+      renderCurrentTab();
+    }
+
+    function openWordModal(wordStr) {
+      const found = getCurrentLesson().vocab.find(v => v.word === wordStr);
+      if (!found) return;
+      document.getElementById('popLevel').textContent = found.level;
+      document.getElementById('popWord').textContent = found.word;
+      document.getElementById('popPinyin').textContent = found.pinyin;
+      document.getElementById('popPos').textContent = found.pos;
+      document.getElementById('popHv').textContent = found.hv;
+      document.getElementById('popVi').textContent = found.vi;
+      document.getElementById('popSpeakBtn').onclick = () => speakChinese(found.word);
+      const modal = document.getElementById('wordPopover');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      speakChinese(found.word);
+    }
+
+    function exportAllVocabCsv() {
+      const rows = [["Bài", "Chữ Hán", "Pinyin", "Từ loại", "Âm Hán Việt", "Nghĩa tiếng Việt", "Cấp độ"]];
+      LESSONS_DATA.forEach(l => l.vocab.forEach(v => rows.push([`Bài ${l.id}`, v.word, v.pinyin, v.pos, v.hv, v.vi, v.level])));
+      const csvContent = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Tu_Vung_HSK4_Tro_Len_Phat_Trien_Han_Ngu_Viet_2.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Đã tải xuống tệp CSV từ vựng HSK 4+!", "📥");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderStats();
+      renderSidebar();
+      renderLessonHeader();
+      renderCurrentTab();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+      document.getElementById('toggleCompleteBtn').addEventListener('click', () => {
+        const id = appState.currentLessonId;
+        const idx = appState.completedLessons.indexOf(id);
+        if (idx > -1) {
+          appState.completedLessons.splice(idx, 1);
+          showToast(`Đã bỏ đánh dấu hoàn thành Bài ${id}`, "ℹ️");
+        } else {
+          appState.completedLessons.push(id);
+          showToast(`Chúc mừng! Bạn đã hoàn thành Bài ${id}`, "🎉");
+        }
+        saveState();
+        renderSidebar(document.getElementById('lessonSearchInput').value);
+        renderLessonHeader();
+      });
+
+      document.getElementById('globalQuizBtn').addEventListener('click', () => {
+        appState.quizScope = 'all';
+        appState.quizMode = 'mcq';
+        initQuizData();
+        switchTab('quiz');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportAllVocabCsv);
+      document.getElementById('lessonSearchInput').addEventListener('input', e => renderSidebar(e.target.value));
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('lessonSidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+      });
+      document.getElementById('closeSidebarBtn').addEventListener('click', () => {
+        document.getElementById('lessonSidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+      });
+      document.getElementById('sidebarBackdrop').addEventListener('click', () => {
+        document.getElementById('lessonSidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+      });
+      document.getElementById('closeWordPopover').addEventListener('click', () => {
+        document.getElementById('wordPopover').classList.add('hidden');
+        document.getElementById('wordPopover').classList.remove('flex');
+      });
+    });
+  </script>
+</body>
+</html>
